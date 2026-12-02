@@ -37,6 +37,14 @@
       --grad-velvet: linear-gradient(114deg, #080C18 0%, #0E4B8E 32%, #8C2D52 64%, #D66824 90%, #0A2B5E 100%);
       --grad-rosefold: linear-gradient(118deg, #0047AB 0%, #111318 28%, #D98A9C 56%, #C2434A 78%, #0A5CBF 100%);
       --grad-nocturnal-glow: radial-gradient(circle at 50% 0%, rgba(232, 66, 67, 0.10) 0%, rgba(230, 85, 0, 0.05) 42%, rgba(7, 7, 7, 0) 80%);
+      --grad-mesh-ember:
+        radial-gradient(64% 74% at 14% 34%, rgba(138, 48, 40, 0.92) 0%, rgba(104, 42, 27, 0.56) 38%, rgba(7, 7, 7, 0) 76%),
+        radial-gradient(54% 62% at 38% 72%, rgba(124, 54, 30, 0.64) 0%, rgba(64, 24, 18, 0.34) 44%, rgba(7, 7, 7, 0) 78%),
+        linear-gradient(128deg, #1E0D0B 0%, #090707 52%, #070707 100%);
+      --grad-mesh-cobalt:
+        radial-gradient(66% 66% at 18% 78%, rgba(10, 84, 172, 0.84) 0%, rgba(8, 67, 127, 0.42) 45%, rgba(7, 7, 7, 0) 78%),
+        radial-gradient(52% 55% at 52% 28%, rgba(152, 54, 78, 0.44) 0%, rgba(7, 7, 7, 0) 70%),
+        linear-gradient(140deg, #060912 0%, #070707 75%);
     }
 
     * {
@@ -1204,11 +1212,31 @@
       filter: brightness(1.05) contrast(1.08);
     }
 
-    /* Enlarged 4-Corner Editorial Anchors (Bigger Scale with Clear Center Breathing Room) */
-    .phil-card-1 { width: clamp(185px, 16vw, 250px); height: clamp(235px, 20vw, 315px); } /* Top Left Anchor */
-    .phil-card-2 { width: clamp(180px, 15.5vw, 240px); height: clamp(228px, 19.5vw, 305px); }   /* Bottom Left Anchor */
-    .phil-card-3 { width: clamp(185px, 16vw, 250px); height: clamp(235px, 20vw, 315px); } /* Top Right Anchor */
-    .phil-card-4 { width: clamp(190px, 16.5vw, 260px); height: clamp(242px, 20.5vw, 325px); }  /* Bottom Right Anchor */
+    /* Asymmetric 4-Corner Editorial Anchors ("Andar-Bahar" Stagger & Varied Sizes) */
+    .phil-card-1 {
+      top: 9.5%;
+      left: 2.5%;
+      width: clamp(195px, 16.5vw, 255px);
+      height: clamp(238px, 19.5vw, 305px);
+    }
+    .phil-card-2 {
+      bottom: 11%;
+      left: 12.5%;
+      width: clamp(142px, 11.8vw, 178px);
+      height: clamp(178px, 14.8vw, 224px);
+    }
+    .phil-card-3 {
+      top: 11.5%;
+      right: 11.5%;
+      width: clamp(148px, 12.2vw, 184px);
+      height: clamp(180px, 14.8vw, 224px);
+    }
+    .phil-card-4 {
+      bottom: 9.5%;
+      right: 2.5%;
+      width: clamp(205px, 17.5vw, 272px);
+      height: clamp(250px, 21vw, 326px);
+    }
 
     /* Center Content Stage */
     .philosophy-minimal-content {
@@ -1651,25 +1679,47 @@
     }
 
     /* =========================================================
-       SECTION: FOOD & COCKTAILS 50/50 DIPTYCH + CURSOR MENU TRIGGER
+       SECTION: DRINKS & FOOD EDITORIAL DIPTYCH
        ========================================================= */
     .menu-diptych-section {
-      padding: clamp(5.5rem, 9vh, 7.5rem) 0 0;
+      padding: clamp(5rem, 8.5vh, 7rem) clamp(1rem, 2vw, 2rem);
       box-sizing: border-box;
-      background: var(--bg-black);
+      background-color: var(--bg-black);
+      background-image:
+        linear-gradient(180deg, #070707 0%, rgba(7, 7, 7, 0.18) 18%, rgba(7, 7, 7, 0.14) 82%, #070707 100%),
+        radial-gradient(52% 62% at 18% 58%, rgba(182, 76, 30, 0.34) 0%, rgba(120, 40, 26, 0.14) 48%, rgba(7, 7, 7, 0) 78%),
+        radial-gradient(52% 62% at 82% 54%, rgba(10, 84, 172, 0.38) 0%, rgba(8, 67, 127, 0.16) 48%, rgba(7, 7, 7, 0) 78%),
+        radial-gradient(40% 48% at 50% 62%, rgba(186, 80, 102, 0.22) 0%, rgba(7, 7, 7, 0) 72%);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       position: relative;
       width: 100%;
+      overflow: hidden;
       scroll-margin-top: 5rem;
     }
 
+    /* Tactile analog grain overlay across section mesh background */
+    .menu-bg-texture {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='mbg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23mbg)' opacity='0.48'/%3E%3C/svg%3E"),
+        url('./assets/Noise-texture.png');
+      background-size: 180px 180px, 280px 280px;
+      mix-blend-mode: overlay;
+      opacity: 0.28;
+    }
+
     .menu-diptych-header {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       max-width: 780px;
-      margin: 0 auto clamp(2.5rem, 5vh, 3.5rem);
+      margin: 0 auto clamp(2rem, 4vh, 2.75rem);
       padding: 0 1.5rem;
       box-sizing: border-box;
     }
@@ -1684,24 +1734,41 @@
       margin: 0 auto;
     }
 
+    .menu-diptych-stage {
+      position: relative;
+      z-index: 2;
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
     .menu-diptych-grid {
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 2px;
-      background: var(--bg-black);
+      background: transparent;
     }
 
     .menu-diptych-card {
       position: relative;
       display: block;
       width: 100%;
-      height: 100vh;
-      min-height: 600px;
+      height: clamp(440px, 56vh, 540px);
       overflow: hidden;
       background: #0d0d10;
+      border: none;
       text-decoration: none;
       cursor: pointer;
+    }
+
+    .menu-diptych-img-wrap {
+      position: absolute;
+      left: 0;
+      top: -12%;
+      width: 100%;
+      height: 124%;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
     .menu-diptych-img {
@@ -1710,103 +1777,136 @@
       object-fit: cover;
       object-position: center;
       display: block;
-      filter: brightness(0.88) contrast(1.06);
+      filter: brightness(0.9) contrast(1.06);
       transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.55s ease;
     }
 
     .menu-diptych-card:hover .menu-diptych-img {
-      transform: scale(1.04);
+      transform: scale(1.035);
       filter: brightness(0.98) contrast(1.08);
+    }
+
+    /* Subtle analog film grain texture on card photography */
+    .menu-card-texture {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cfg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cfg)' opacity='0.42'/%3E%3C/svg%3E");
+      background-size: 150px 150px;
+      mix-blend-mode: overlay;
+      opacity: 0.16;
     }
 
     .menu-diptych-scrim {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(7, 7, 7, 0.14) 0%, rgba(7, 7, 7, 0.2) 45%, rgba(7, 7, 7, 0.86) 100%);
-      z-index: 1;
+      background:
+        radial-gradient(66% 58% at 50% 50%, rgba(7, 7, 7, 0.56) 0%, rgba(7, 7, 7, 0.24) 65%, rgba(7, 7, 7, 0.36) 100%),
+        linear-gradient(180deg, rgba(7, 7, 7, 0.14) 0%, rgba(7, 7, 7, 0.34) 100%);
+      z-index: 2;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .menu-diptych-card:hover .menu-diptych-scrim {
+      opacity: 0.85;
     }
 
     .menu-diptych-content {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 2;
-      padding: clamp(2.5rem, 5.5vw, 5.25rem) clamp(2.25rem, 4.5vw, 4.75rem);
+      inset: 0;
+      z-index: 3;
+      padding: 2rem;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 0.75rem;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.65rem;
+      will-change: transform;
     }
 
     .menu-diptych-title {
       font-family: var(--font-heading);
-      font-size: clamp(2.4rem, 4.2vw, 3.6rem);
-      font-weight: 700;
+      font-size: clamp(2.15rem, 3.2vw, 2.95rem);
+      font-weight: 100;
       color: #FFFFFF;
       line-height: 1.05;
       margin: 0;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .menu-diptych-sub {
-      font-family: var(--font-body);
-      font-size: clamp(0.92rem, 1.15vw, 1.05rem);
-      font-weight: 300;
-      color: rgba(255, 255, 255, 0.82);
-      max-width: 440px;
-      line-height: 1.55;
-      margin: 0;
+    .menu-diptych-card:hover .menu-diptych-title {
+      transform: translateY(-4px);
     }
 
     .menu-diptych-cta {
-      display: inline-flex;
-      margin-top: 0.85rem;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      background: var(--grad-rosefold);
-      color: #FFFFFF;
-      font-family: var(--font-body);
-      font-size: 0.82rem;
+      position: relative;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0 !important;
       text-transform: uppercase;
-      padding: 0.8rem 2.25rem;
-      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.2rem;
+      padding: 0 0 6px 0;
       border: none;
+      border-radius: 0;
+      background: transparent;
       cursor: pointer;
-      box-shadow: none;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .menu-diptych-cta::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.85) 50%, rgba(255, 255, 255, 0.32) 100%);
+      background-size: 200% 100%;
+      transform: scaleX(0.76);
+      transform-origin: center;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease, opacity 0.35s ease;
+      animation: menuLineShimmer 4.5s ease-in-out infinite;
+    }
+
+    @keyframes menuLineShimmer {
+      0%, 100% { background-position: 0% 50%; opacity: 0.75; }
+      50% { background-position: 100% 50%; opacity: 1; }
     }
 
     .menu-diptych-card:hover .menu-diptych-cta {
-      filter: brightness(1.12);
+      color: var(--c-orange);
       transform: translateY(-2px);
-      box-shadow: none;
     }
 
-    .menu-diptych-cta img {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .menu-diptych-card:hover .menu-diptych-cta img {
-      transform: translateX(3px);
+    .menu-diptych-card:hover .menu-diptych-cta::after {
+      background: var(--c-orange);
+      transform: scaleX(1);
+      opacity: 1;
+      animation: none;
     }
 
     @media (max-width: 768px) {
       .menu-diptych-section {
-        padding: clamp(4.5rem, 8vh, 5.5rem) 0 0;
+        padding: clamp(4rem, 7vh, 5rem) 0;
       }
       .menu-diptych-grid {
         grid-template-columns: 1fr;
+        gap: 2px;
       }
       .menu-diptych-card {
-        height: clamp(400px, 65vh, 560px);
-        min-height: 400px;
+        height: clamp(340px, 48vh, 420px);
+        min-height: 320px;
       }
     }
 
@@ -2880,22 +2980,20 @@
 
     @media (max-width: 1280px) {
       .phil-card-1 {
-        left: 2% !important;
-        top: 5% !important;
+        left: 2%;
+        top: 10%;
       }
       .phil-card-2 {
-        left: 2.5% !important;
-        top: auto !important;
-        bottom: 5% !important;
+        left: 8.5%;
+        bottom: 10.5%;
       }
       .phil-card-3 {
-        right: 2% !important;
-        top: 5% !important;
+        right: 8%;
+        top: 11.5%;
       }
       .phil-card-4 {
-        right: 2.5% !important;
-        top: auto !important;
-        bottom: 5% !important;
+        right: 2%;
+        bottom: 9%;
       }
     }
 
@@ -3166,28 +3264,28 @@
       <div class="phil-scatter-wrap" id="philScatterWrap" aria-hidden="true">
 
         <!-- Card 1: Top Left - Analog Rotary Mixer -->
-        <div class="phil-card phil-card-1" data-scroll="0.18" style="top: 5%; left: 2.5%;">
+        <div class="phil-card phil-card-1" data-scroll="0.18">
           <div class="phil-card-inner">
             <img src="./assets/nami-resor-mixer.jpg" alt="Analog Rotary Mixer VU Meter" class="phil-card-img" loading="lazy">
           </div>
         </div>
 
         <!-- Card 2: Bottom Left - Cocktail & Red Horn Speaker -->
-        <div class="phil-card phil-card-2" data-scroll="0.30" style="bottom: 6%; left: 4%;">
+        <div class="phil-card phil-card-2" data-scroll="0.30">
           <div class="phil-card-inner">
             <img src="./assets/nami-negroni-horn.jpg" alt="Cocktail &amp; Acoustic Horn" class="phil-card-img" loading="lazy">
           </div>
         </div>
 
         <!-- Card 3: Top Right - Vinyl Selector at Console -->
-        <div class="phil-card phil-card-3" data-scroll="0.22" style="top: 5%; right: 2.5%;">
+        <div class="phil-card phil-card-3" data-scroll="0.22">
           <div class="phil-card-inner">
             <img src="./assets/nami-selector-booth.jpg" alt="Vinyl Selector at Rotary Console" class="phil-card-img" loading="lazy">
           </div>
         </div>
 
         <!-- Card 4: Bottom Right - Candlelit Table & Highballs -->
-        <div class="phil-card phil-card-4" data-scroll="0.34" style="bottom: 6%; right: 4%;">
+        <div class="phil-card phil-card-4" data-scroll="0.34">
           <div class="phil-card-inner">
             <img src="./assets/nami-guest-table.jpg" alt="Nocturnal Dining &amp; Highballs" class="phil-card-img" loading="lazy">
           </div>
@@ -3284,6 +3382,8 @@
 
     <!-- 02 & 03. DRINKS & FOOD (FOOD LEFT, COCKTAILS RIGHT) -->
     <section id="menu" class="menu-diptych-section" aria-label="Drinks and Food Menu">
+      <div class="menu-bg-texture" aria-hidden="true"></div>
+
       <div class="menu-diptych-header">
         <h2 class="section-heading">Drinks &amp; <span class="grad-accent">Food</span></h2>
         <p class="section-body">
@@ -3291,34 +3391,34 @@
         </p>
       </div>
 
-      <div class="menu-diptych-grid" id="menuDiptychGrid">
-        <!-- LEFT HALF: FOOD -> drinks-food.html#food -->
-        <a href="drinks-food.html#food" class="menu-diptych-card" aria-label="Food Menu — View Full Menu">
-          <img src="./assets/nami-edamame-tart.jpg" alt="Japanese Robata &amp; Coastal Small Plates at Nami" class="menu-diptych-img" loading="eager">
-          <div class="menu-diptych-scrim" aria-hidden="true"></div>
-          <div class="menu-diptych-content">
-            <h3 class="menu-diptych-title">Food</h3>
-            <p class="menu-diptych-sub">Charred binchotan skewers, aged sashimi, and coastal izakaya plates.</p>
-            <span class="menu-diptych-cta">
-              <span>View Full Menu</span>
-              <img src="./assets/Arrow-right.svg" alt="" width="15" height="15">
-            </span>
-          </div>
-        </a>
+      <div class="menu-diptych-stage">
+        <div class="menu-diptych-grid" id="menuDiptychGrid">
+          <!-- LEFT HALF: FOOD -> drinks-food.html#food -->
+          <a href="drinks-food.html#food" class="menu-diptych-card" aria-label="Food Menu — View Full Menu">
+            <div class="menu-diptych-img-wrap">
+              <img src="./assets/nami-robata-skewer.jpg" alt="Japanese Robata &amp; Charcoal Skewers at Nami" class="menu-diptych-img" loading="eager">
+            </div>
+            <div class="menu-card-texture" aria-hidden="true"></div>
+            <div class="menu-diptych-scrim" aria-hidden="true"></div>
+            <div class="menu-diptych-content">
+              <h3 class="menu-diptych-title">Food</h3>
+              <span class="menu-diptych-cta">View Full Menu</span>
+            </div>
+          </a>
 
-        <!-- RIGHT HALF: COCKTAILS -> drinks-food.html#cocktails -->
-        <a href="drinks-food.html#cocktails" class="menu-diptych-card" aria-label="Cocktails Menu — View Full Menu">
-          <img src="./assets/nami-carafe-pour.jpg" alt="Sound-Mapped Cocktails &amp; Carafe Pour at Nami" class="menu-diptych-img" loading="eager">
-          <div class="menu-diptych-scrim" aria-hidden="true"></div>
-          <div class="menu-diptych-content">
-            <h3 class="menu-diptych-title">Cocktails</h3>
-            <p class="menu-diptych-sub">Clarified milk punches, Japanese whiskies, and botanical highballs.</p>
-            <span class="menu-diptych-cta">
-              <span>View Full Menu</span>
-              <img src="./assets/Arrow-right.svg" alt="" width="15" height="15">
-            </span>
-          </div>
-        </a>
+          <!-- RIGHT HALF: COCKTAILS -> drinks-food.html#cocktails -->
+          <a href="drinks-food.html#cocktails" class="menu-diptych-card" aria-label="Cocktails Menu — View Full Menu">
+            <div class="menu-diptych-img-wrap">
+              <img src="./assets/nami-coupe-cocktail.jpg" alt="Sound-Mapped Cocktails at Nami" class="menu-diptych-img" loading="eager">
+            </div>
+            <div class="menu-card-texture" aria-hidden="true"></div>
+            <div class="menu-diptych-scrim" aria-hidden="true"></div>
+            <div class="menu-diptych-content">
+              <h3 class="menu-diptych-title">Cocktails</h3>
+              <span class="menu-diptych-cta">View Full Menu</span>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -3785,6 +3885,7 @@
     const brandMark = document.getElementById('headerBrandMark');
     const eventBanner = document.getElementById('programming') || document.getElementById('eventParallaxBanner');
     const eventImg = document.getElementById('eventParallaxImg');
+    const menuCards = Array.from(document.querySelectorAll('.menu-diptych-card'));
 
     let ticking = false;
 
@@ -3825,6 +3926,25 @@
         }
       }
 
+      // Dual-Layer Parallax on Drinks & Food Image Wraps & Centered Copy
+      if (menuCards.length) {
+        const isMobile = window.innerWidth <= 768;
+        menuCards.forEach(card => {
+          const rect = card.getBoundingClientRect();
+          if (rect.top < winHeight + 120 && rect.bottom > -120) {
+            const diffNorm = Math.max(-1, Math.min(1, ((rect.top + rect.height * 0.5) - winHeight * 0.5) / winHeight));
+            const imgWrap = card.querySelector('.menu-diptych-img-wrap');
+            const copyWrap = card.querySelector('.menu-diptych-content');
+            if (imgWrap) {
+              imgWrap.style.transform = `translate3d(0, ${(diffNorm * (isMobile ? -28 : -44)).toFixed(1)}px, 0)`;
+            }
+            if (copyWrap) {
+              copyWrap.style.transform = `translate3d(0, ${(diffNorm * (isMobile ? 16 : 26)).toFixed(1)}px, 0)`;
+            }
+          }
+        });
+      }
+
       // Top-right mixer knobs link directly to internal pages (no in-page ScrollSpy state toggling)
       scrollerButtons.forEach(btn => btn.classList.remove('active'));
 
@@ -3836,12 +3956,15 @@
       ticking = false;
     }
 
-    window.addEventListener('scroll', () => {
+    function requestScrollEffects() {
       if (!ticking) {
         requestAnimationFrame(handleScrollEffects);
         ticking = true;
       }
-    }, { passive: true });
+    }
+
+    window.addEventListener('scroll', requestScrollEffects, { passive: true });
+    window.addEventListener('resize', requestScrollEffects, { passive: true });
 
     // Initial calculation on load
     handleScrollEffects();
@@ -4496,6 +4619,6 @@
       </div>
     </div>
   </div>
-  <script src="./assets/nami-velvet-buttons.js?v=2"></script>
+  <script src="./assets/nami-velvet-buttons.js?v=3"></script>
 </body>
 </html>
