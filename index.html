@@ -448,7 +448,7 @@
     .drawer-nav-links {
       display: flex;
       flex-direction: column;
-      gap: clamp(1rem, 2vh, 1.6rem);
+      gap: clamp(0.5rem, 1vh, 0.9rem);
     }
 
     .drawer-nav-item {
@@ -3420,7 +3420,7 @@
     </div>
 
     <div class="header-nav-wrap">
-      <!-- Circular Navigation Knobs: Resor Rotary Mixer Knobs ( C ) ( W ) ( F ) ( S ) -->
+      <!-- Circular Navigation Knobs: Resor Rotary Mixer Knobs ( C ) ( S ) ( F ) ( W ) -->
       <nav class="section-scroller" aria-label="Primary navigation">
         <!-- Node C: Concept -->
         <div class="scroller-node">
@@ -3440,9 +3440,9 @@
           </a>
         </div>
 
-        <!-- Node W: What's On -->
+        <!-- Node S: Space -->
         <div class="scroller-node">
-          <a href="whats-on.html" class="scroller-btn" data-section="programming" aria-label="What’s on">
+          <a href="our-space.html" class="scroller-btn" data-section="space" aria-label="Our Space">
             <svg class="knob-svg" viewBox="0 0 24 23.5" aria-hidden="true">
               
               <g class="knob-rotor">
@@ -3451,8 +3451,8 @@
                 <rect class="knob-notch-tip" x="11.8" y="3.6" width=".4" height=".7"/>
               </g>
             </svg>
-            <span class="knob-label">W</span>
-            <span class="tooltip">What’s on</span>
+            <span class="knob-label">S</span>
+            <span class="tooltip">Our Space</span>
           </a>
         </div>
 
@@ -3472,9 +3472,9 @@
           </a>
         </div>
 
-        <!-- Node S: Space -->
+        <!-- Node W: What's On -->
         <div class="scroller-node">
-          <a href="our-space.html" class="scroller-btn" data-section="space" aria-label="Our Space">
+          <a href="whats-on.html" class="scroller-btn" data-section="programming" aria-label="What’s on">
             <svg class="knob-svg" viewBox="0 0 24 23.5" aria-hidden="true">
               
               <g class="knob-rotor">
@@ -3483,8 +3483,8 @@
                 <rect class="knob-notch-tip" x="11.8" y="3.6" width=".4" height=".7"/>
               </g>
             </svg>
-            <span class="knob-label">S</span>
-            <span class="tooltip">Our Space</span>
+            <span class="knob-label">W</span>
+            <span class="tooltip">What’s on</span>
           </a>
         </div>
       </nav>
@@ -3513,14 +3513,14 @@
         <a href="concept.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgConcept" data-tag="CONCEPT · 01" data-sub="We Compose Nights">
           <span class="drawer-nav-num">01</span> Concept
         </a>
-        <a href="whats-on.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgProgramming" data-tag="SCHEDULE · 02" data-sub="Weekly Programming">
-          <span class="drawer-nav-num">02</span> What’s On
+        <a href="our-space.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgSpace" data-tag="ACOUSTICS · 02" data-sub="440Hz Sound Architecture">
+          <span class="drawer-nav-num">02</span> Our Space
         </a>
         <a href="drinks-food.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgMenu" data-tag="RESONANCE · 03" data-sub="Robata & Libations">
           <span class="drawer-nav-num">03</span> Drinks & Food
         </a>
-        <a href="our-space.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgSpace" data-tag="ACOUSTICS · 04" data-sub="440Hz Sound Architecture">
-          <span class="drawer-nav-num">04</span> Our Space
+        <a href="whats-on.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgProgramming" data-tag="SCHEDULE · 04" data-sub="Weekly Programming">
+          <span class="drawer-nav-num">04</span> What’s On
         </a>
         <a href="faqs.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgFaqs" data-tag="INFO · 05" data-sub="FAQs">
           <span class="drawer-nav-num">05</span> FAQs
@@ -4419,9 +4419,9 @@
           <span class="footer-col-label">NAVIGATE</span>
           <ul class="footer-nav-list">
             <li><a href="concept.html">Concept</a></li>
-            <li><a href="whats-on.html">What’s On</a></li>
-            <li><a href="drinks-food.html">Drinks & Food</a></li>
             <li><a href="our-space.html">Our Space</a></li>
+            <li><a href="drinks-food.html">Drinks & Food</a></li>
+            <li><a href="whats-on.html">What’s On</a></li>
             <li><a href="faqs.html">FAQs</a></li>
             <li><a href="javascript:void(0)" onclick="openReservationModal(event)">Reservation</a></li>
           </ul>

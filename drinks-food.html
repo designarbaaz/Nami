@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Drinks &amp; Food — NAMI Hi-Fi Listening Room, Robata &amp; Bar</title>
-  <meta name="description" content="Explore the NAMI Drinks & Food menu: signature clarified cocktails, binchotan robata dishes, and Japanese-inspired desserts in Bandra West, Mumbai.">
+  <meta name="description" content="Explore the NAMI Drinks & Food menu: signature clarified cocktails and binchotan robata dishes in Bandra West, Mumbai.">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
@@ -365,7 +365,7 @@
     .drawer-nav-links {
       display: flex;
       flex-direction: column;
-      gap: clamp(1rem, 2vh, 1.6rem);
+      gap: clamp(0.5rem, 1vh, 0.9rem);
     }
 
     .drawer-nav-item {
@@ -1298,9 +1298,9 @@
           </a>
         </div>
 
-        <!-- Node W: What's On -->
+        <!-- Node S: Our Space -->
         <div class="scroller-node">
-          <a href="whats-on.html" class="scroller-btn" data-section="programming" aria-label="What’s on">
+          <a href="our-space.html" class="scroller-btn" data-section="space" aria-label="Our Space">
             <svg class="knob-svg" viewBox="0 0 24 23.5" aria-hidden="true">
               <g class="knob-rotor">
                 <path class="knob-dial" d="M18.3,12.2c0,3.5-2.8,6.3-6.3,6.3s-6.3-2.8-6.3-6.3,2.1-5.4,4.9-6.1c0,0,.2,0,.3,0,.4-.1.7-.2,1.1-.2s.7,0,1.1.1c.1,0,.2,0,.3.1C16.2,6.8,18.3,9.3,18.3,12.2Z"/>
@@ -1308,8 +1308,8 @@
                 <rect class="knob-notch-tip" x="11.8" y="3.6" width=".4" height=".7"/>
               </g>
             </svg>
-            <span class="knob-label">W</span>
-            <span class="tooltip">What’s on</span>
+            <span class="knob-label">S</span>
+            <span class="tooltip">Our Space</span>
           </a>
         </div>
 
@@ -1328,9 +1328,9 @@
           </a>
         </div>
 
-        <!-- Node S: Our Space -->
+        <!-- Node W: What's On -->
         <div class="scroller-node">
-          <a href="our-space.html" class="scroller-btn" data-section="space" aria-label="Our Space">
+          <a href="whats-on.html" class="scroller-btn" data-section="programming" aria-label="What’s on">
             <svg class="knob-svg" viewBox="0 0 24 23.5" aria-hidden="true">
               <g class="knob-rotor">
                 <path class="knob-dial" d="M18.3,12.2c0,3.5-2.8,6.3-6.3,6.3s-6.3-2.8-6.3-6.3,2.1-5.4,4.9-6.1c0,0,.2,0,.3,0,.4-.1.7-.2,1.1-.2s.7,0,1.1.1c.1,0,.2,0,.3.1C16.2,6.8,18.3,9.3,18.3,12.2Z"/>
@@ -1338,8 +1338,8 @@
                 <rect class="knob-notch-tip" x="11.8" y="3.6" width=".4" height=".7"/>
               </g>
             </svg>
-            <span class="knob-label">S</span>
-            <span class="tooltip">Our Space</span>
+            <span class="knob-label">W</span>
+            <span class="tooltip">What’s on</span>
           </a>
         </div>
       </nav>
@@ -1367,14 +1367,14 @@
         <a href="concept.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgConcept">
           <span class="drawer-nav-num">01</span> Concept
         </a>
-        <a href="whats-on.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgProgramming">
-          <span class="drawer-nav-num">02</span> What’s On
+        <a href="our-space.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgSpace">
+          <span class="drawer-nav-num">02</span> Our Space
         </a>
         <a href="drinks-food.html" class="drawer-nav-item active" onclick="toggleMenuDrawer()" data-target-img="drawerImgMenu">
           <span class="drawer-nav-num">03</span> Drinks &amp; Food
         </a>
-        <a href="our-space.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgSpace">
-          <span class="drawer-nav-num">04</span> Our Space
+        <a href="whats-on.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgProgramming">
+          <span class="drawer-nav-num">04</span> What’s On
         </a>
         <a href="faqs.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgFaqs">
           <span class="drawer-nav-num">05</span> FAQs
@@ -1473,7 +1473,7 @@
         <span class="crumb-curr">DRINKS &amp; FOOD</span>
       </nav>
       <h1 class="menu-page-title"><span class="text-gradient">Drinks</span> &amp; Food</h1>
-      <p class="menu-page-subhead">Bespoke nocturnal cocktails, Japanese robata plates &amp; seasonal desserts.</p>
+      <p class="menu-page-subhead">Bespoke nocturnal cocktails &amp; Japanese robata plates.</p>
     </section>
 
     <!-- 20% Left Sticky Categories + 80% Right Open Menu Viewer -->
@@ -1484,7 +1484,6 @@
         <nav class="sidebar-nav" id="sidebarNav" role="tablist" aria-orientation="vertical">
           <a href="#cocktails" class="sidebar-nav-item active" data-target="cocktails" role="tab" aria-selected="true">Cocktails</a>
           <a href="#food" class="sidebar-nav-item" data-target="food" role="tab" aria-selected="false">Food</a>
-          <a href="#desserts" class="sidebar-nav-item" data-target="desserts" role="tab" aria-selected="false">Desserts</a>
         </nav>
       </aside>
 
@@ -1502,13 +1501,6 @@
         <section class="menu-panel-section" id="food" data-category="food" aria-label="Food Menu">
           <div class="menu-sheet-frame">
             <img src="./assets/Menu-food.webp" alt="Nami Food Menu" class="menu-panel-img" loading="eager">
-          </div>
-        </section>
-
-        <!-- Category 3: Desserts -->
-        <section class="menu-panel-section" id="desserts" data-category="desserts" aria-label="Desserts Menu">
-          <div class="menu-sheet-frame">
-            <img src="./assets/Menu-desserts.webp" alt="Nami Desserts Menu" class="menu-panel-img" loading="eager">
           </div>
         </section>
 
@@ -1541,9 +1533,9 @@
           <span class="footer-col-label">NAVIGATE</span>
           <ul class="footer-nav-list">
             <li><a href="concept.html">Concept</a></li>
-            <li><a href="whats-on.html">What’s On</a></li>
-            <li><a href="drinks-food.html">Drinks &amp; Food</a></li>
             <li><a href="our-space.html">Our Space</a></li>
+            <li><a href="drinks-food.html">Drinks &amp; Food</a></li>
+            <li><a href="whats-on.html">What’s On</a></li>
             <li><a href="faqs.html">FAQs</a></li>
             <li><a href="javascript:void(0)" onclick="openReservationModal(event)">Reservation</a></li>
           </ul>
@@ -1696,7 +1688,7 @@
       });
     })();
 
-    // 3. Deterministic Scroll Spy + Tab Click Navigation (Cocktails -> Food -> Desserts)
+    // 3. Deterministic Scroll Spy + Tab Click Navigation (Cocktails -> Food)
     (function initMenuScrollSpy() {
       const sections = Array.from(document.querySelectorAll('.menu-panel-section[data-category]'));
       const sidebarItems = Array.from(document.querySelectorAll('.sidebar-nav-item[data-target]'));
@@ -1710,7 +1702,29 @@
         });
       }
 
+      let lockHashSync = false;
+
+      function getTargetCategoryFromUrl() {
+        const hashCat = (window.location.hash || '').replace('#', '').toLowerCase();
+        const paramCat = (new URLSearchParams(window.location.search).get('tab') || '').toLowerCase();
+        const candidate = hashCat || paramCat;
+        return sections.some(s => s.getAttribute('data-category') === candidate) ? candidate : '';
+      }
+
+      function activateAndScrollToCategory(cat) {
+        const targetEl = document.getElementById(cat);
+        if (!targetEl) return;
+        lockHashSync = true;
+        setActiveCategory(cat);
+        targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+        setTimeout(() => {
+          setActiveCategory(cat);
+          lockHashSync = false;
+        }, 250);
+      }
+
       function syncCategoryFromScroll() {
+        if (lockHashSync) return;
         const probeY = window.innerHeight * 0.45;
         let currentCat = sections[0].getAttribute('data-category');
 
@@ -1735,7 +1749,18 @@
       }, { passive: true });
 
       window.addEventListener('resize', syncCategoryFromScroll, { passive: true });
-      syncCategoryFromScroll();
+      window.addEventListener('hashchange', () => {
+        const cat = getTargetCategoryFromUrl();
+        if (cat) activateAndScrollToCategory(cat);
+      });
+
+      const initialCat = getTargetCategoryFromUrl();
+      if (initialCat) {
+        activateAndScrollToCategory(initialCat);
+        window.addEventListener('load', () => activateAndScrollToCategory(initialCat), { once: true });
+      } else {
+        syncCategoryFromScroll();
+      }
 
       sidebarItems.forEach(item => {
         item.addEventListener('click', (e) => {

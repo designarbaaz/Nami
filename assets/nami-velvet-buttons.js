@@ -47,7 +47,8 @@
     ".btn-private-cta",
     ".btn-enquiry-submit",
     ".btn-ty-primary",
-    ".btn-go-back"
+    ".btn-go-back",
+    ".menu-diptych-cta"
   ].join(", ");
 
   const HEADING_SELECTOR = [

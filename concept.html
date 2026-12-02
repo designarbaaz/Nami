@@ -415,7 +415,7 @@
     .drawer-nav-links {
       display: flex;
       flex-direction: column;
-      gap: clamp(1rem, 2vh, 1.6rem);
+      gap: clamp(0.5rem, 1vh, 0.9rem);
     }
 
     .drawer-nav-item {
@@ -702,175 +702,6 @@
         rgba(7, 7, 7, 0.12) 80%,
         rgba(7, 7, 7, 0.55) 100%
       );
-    }
-
-    /* =========================================================
-       SECTION: SIX BRAND PILLARS (PINNED HORIZONTAL SCROLL)
-       - 2.5 CARDS VISIBLE IN FIRST VIEW
-       - ENLARGED IMAGE SIZES
-       - ZERO BORDERS ON IMAGES
-       - NUMBERS FONT WEIGHT: 100 (LIGHTER)
-       - NO "SCROLL TO DISCOVER" / NO "FOUNDATIONS"
-       ========================================================= */
-    .pillars-pinned-container {
-      position: relative;
-      width: 100%;
-      height: 380vh;
-      background: transparent;
-    }
-
-    .pillars-sticky-viewport {
-      position: sticky;
-      top: 0;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding-top: 88px; /* Clear 76px fixed header */
-      padding-bottom: 74px; /* Clear floating audio & reserve buttons */
-      box-sizing: border-box;
-      background-color: var(--bg-black);
-      background-image: url('./assets/Noise-texture.png');
-      background-repeat: repeat;
-      background-position: center top;
-      background-size: 100% auto;
-      z-index: 15;
-    }
-
-    .pillars-top-bar {
-      display: flex;
-      justify-content: flex-start;
-      align-items: center;
-      padding: 0 clamp(2rem, 4vw, 5rem);
-      width: 100%;
-      box-sizing: border-box;
-      flex-shrink: 0;
-      margin-bottom: 0.75rem;
-    }
-
-    .pillars-section-meta {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .pillars-section-title {
-      font-size: clamp(2rem, 3.4vw, 3rem);
-      color: #c0c0c0;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-
-    .pillars-section-title .text-gradient {
-      background: var(--grad-rosefold);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      display: inline-block;
-    }
-
-    .pillars-track-window {
-      width: 100%;
-      overflow: hidden;
-      flex-grow: 1;
-      display: flex;
-      align-items: center;
-    }
-
-    .pillars-horizontal-track {
-      display: flex;
-      align-items: center;
-      gap: clamp(2rem, 3.5vw, 4rem);
-      padding: 0 clamp(2rem, 4vw, 5rem);
-      will-change: transform;
-      height: 100%;
-      box-sizing: border-box;
-      transition: transform 0.05s linear;
-    }
-
-    /* 2.5 Cards visible in first view on desktop: width ~ 35.6vw */
-    .pillar-col-card {
-      flex: 0 0 clamp(360px, 35.6vw, 530px);
-      display: flex;
-      flex-direction: column;
-      box-sizing: border-box;
-      position: relative;
-    }
-
-    .pillar-col-card.stagger-high {
-      transform: translateY(-22px);
-    }
-
-    .pillar-col-card.stagger-low {
-      transform: translateY(22px);
-    }
-
-    /* Ultra-light font weight 100 for numbers */
-    .pillar-editorial-num {
-      font-family: var(--font-heading);
-      font-size: clamp(3.2rem, 5.2vw, 5.4rem);
-      font-weight: 100 !important;
-      color: rgba(255, 255, 255, 0.88);
-      line-height: 0.95;
-      margin-bottom: 0.65rem;
-      letter-spacing: normal !important;
-    }
-
-    /* Enlarged Image Frame - NO BORDERS */
-    .pillar-editorial-frame {
-      width: 100%;
-      height: clamp(300px, 36vh, 410px);
-      overflow: hidden;
-      background: #111115;
-      margin-bottom: 1.15rem;
-      border: none !important;
-      border-radius: 0;
-    }
-
-    .pillar-editorial-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: brightness(0.92) contrast(1.08);
-      transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      display: block;
-      border: none !important;
-    }
-
-    .pillar-col-card:hover .pillar-editorial-img {
-      filter: brightness(1.05) contrast(1.12);
-      transform: scale(1.03);
-    }
-
-    .pillar-editorial-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .pillar-editorial-name {
-      font-family: var(--font-heading);
-      font-size: clamp(1.35rem, 1.9vw, 1.75rem);
-      font-weight: 700;
-      color: var(--text-secondary);
-      line-height: 1.2;
-    }
-
-    .pillar-editorial-tagline {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--c-orange);
-      text-transform: uppercase;
-      margin-bottom: 0.2rem;
-    }
-
-    .pillar-editorial-body {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-      font-weight: 300;
     }
 
     /* =========================================================
@@ -1901,34 +1732,7 @@
         grid-template-columns: 1fr 1fr;
         gap: 1.2rem;
       }
-      .pillars-pinned-container {
-        height: auto !important;
-      }
-      .pillars-sticky-viewport {
-        position: relative !important;
-        height: auto !important;
-        overflow: visible !important;
-        padding: 5.5rem 0 3rem 0;
-      }
-      .pillars-track-window {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scroll-snap-type: x mandatory;
-        padding-bottom: 1.5rem;
-      }
-      .pillars-horizontal-track {
-        transform: none !important;
-        gap: 1.5rem;
-        padding: 0 1.5rem;
-      }
-      .pillar-col-card {
-        flex: 0 0 84vw;
-        scroll-snap-align: center;
-        transform: none !important;
-      }
-      .pillar-editorial-frame {
-        height: 48vh;
-      }
+
       .feature-edge-row,
       .feature-edge-row.image-left,
       .feature-edge-row.image-right {
@@ -2052,9 +1856,9 @@
           </a>
         </div>
 
-        <!-- Node W: What's On -->
+        <!-- Node S: Our Space -->
         <div class="scroller-node">
-          <a href="whats-on.html" class="scroller-btn" data-section="programming" aria-label="What’s on">
+          <a href="our-space.html" class="scroller-btn" data-section="space" aria-label="Our Space">
             <svg class="knob-svg" viewBox="0 0 24 23.5" aria-hidden="true">
               <g class="knob-rotor">
                 <path class="knob-dial" d="M18.3,12.2c0,3.5-2.8,6.3-6.3,6.3s-6.3-2.8-6.3-6.3,2.1-5.4,4.9-6.1c0,0,.2,0,.3,0,.4-.1.7-.2,1.1-.2s.7,0,1.1.1c.1,0,.2,0,.3.1C16.2,6.8,18.3,9.3,18.3,12.2Z"/>
@@ -2062,8 +1866,8 @@
                 <rect class="knob-notch-tip" x="11.8" y="3.6" width=".4" height=".7"/>
               </g>
             </svg>
-            <span class="knob-label">W</span>
-            <span class="tooltip">What’s on</span>
+            <span class="knob-label">S</span>
+            <span class="tooltip">Our Space</span>
           </a>
         </div>
 
@@ -2082,9 +1886,9 @@
           </a>
         </div>
 
-        <!-- Node S: Our Space -->
+        <!-- Node W: What's On -->
         <div class="scroller-node">
-          <a href="our-space.html" class="scroller-btn" data-section="space" aria-label="Our Space">
+          <a href="whats-on.html" class="scroller-btn" data-section="programming" aria-label="What’s on">
             <svg class="knob-svg" viewBox="0 0 24 23.5" aria-hidden="true">
               <g class="knob-rotor">
                 <path class="knob-dial" d="M18.3,12.2c0,3.5-2.8,6.3-6.3,6.3s-6.3-2.8-6.3-6.3,2.1-5.4,4.9-6.1c0,0,.2,0,.3,0,.4-.1.7-.2,1.1-.2s.7,0,1.1.1c.1,0,.2,0,.3.1C16.2,6.8,18.3,9.3,18.3,12.2Z"/>
@@ -2092,8 +1896,8 @@
                 <rect class="knob-notch-tip" x="11.8" y="3.6" width=".4" height=".7"/>
               </g>
             </svg>
-            <span class="knob-label">S</span>
-            <span class="tooltip">Our Space</span>
+            <span class="knob-label">W</span>
+            <span class="tooltip">What’s on</span>
           </a>
         </div>
       </nav>
@@ -2122,14 +1926,14 @@
         <a href="concept.html" class="drawer-nav-item active" onclick="toggleMenuDrawer()" data-target-img="drawerImgConcept" data-tag="CONCEPT · 01" data-sub="We Compose Nights">
           <span class="drawer-nav-num">01</span> Concept
         </a>
-        <a href="whats-on.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgProgramming" data-tag="SCHEDULE · 02" data-sub="Weekly Programming">
-          <span class="drawer-nav-num">02</span> What’s On
+        <a href="our-space.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgSpace" data-tag="ACOUSTICS · 02" data-sub="440Hz Sound Architecture">
+          <span class="drawer-nav-num">02</span> Our Space
         </a>
         <a href="drinks-food.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgMenu" data-tag="RESONANCE · 03" data-sub="Robata & Libations">
           <span class="drawer-nav-num">03</span> Drinks & Food
         </a>
-        <a href="our-space.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgSpace" data-tag="ACOUSTICS · 04" data-sub="440Hz Sound Architecture">
-          <span class="drawer-nav-num">04</span> Our Space
+        <a href="whats-on.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgProgramming" data-tag="SCHEDULE · 04" data-sub="Weekly Programming">
+          <span class="drawer-nav-num">04</span> What’s On
         </a>
         <a href="faqs.html" class="drawer-nav-item" onclick="toggleMenuDrawer()" data-target-img="drawerImgFaqs" data-tag="INFO · 05" data-sub="FAQs">
           <span class="drawer-nav-num">05</span> FAQs
@@ -2225,121 +2029,6 @@
           </div>
         </div>
         <div class="wave-strap-overlay"></div>
-      </div>
-    </section>
-
-    <!-- 2. SIX BRAND PILLARS (PINNED HORIZONTAL SCROLL)
-         - 2.5 cards visible in first view
-         - Enlarged images
-         - Zero borders on images
-         - Number font weight 100
-         - No "SCROLL TO DISCOVER" / No "FOUNDATIONS"
-         ========================================================= -->
-    <section class="pillars-pinned-container" id="pillarsPinnedContainer">
-      <div class="pillars-sticky-viewport" id="pillarsStickyViewport">
-        <!-- Pinned Top Header (Minimal: Title Only) -->
-        <div class="pillars-top-bar">
-          <div class="pillars-section-meta">
-            <h2 class="pillars-section-title">Six Brand <span class="text-gradient">Pillars</span></h2>
-          </div>
-        </div>
-
-        <!-- Horizontal Track Window -->
-        <div class="pillars-track-window">
-          <div class="pillars-horizontal-track" id="pillarsTrack">
-
-            <!-- 01. CURIOUS (Stagger High) -->
-            <article class="pillar-col-card stagger-high">
-              <span class="pillar-editorial-num">01</span>
-              <div class="pillar-editorial-frame reveal-on-scroll">
-                <img src="./assets/nami-erykah-vinyl.jpg" alt="Pillar 01: Curious" class="pillar-editorial-img" loading="lazy">
-              </div>
-              <div class="pillar-editorial-info">
-                <h3 class="pillar-editorial-name">Curious</h3>
-                <span class="pillar-editorial-tagline">Curious, not conventional</span>
-                <p class="pillar-editorial-body">
-                  Nami is always exploring. We look for unexpected combinations in sound, flavour, people, imagery, and experience — fascinated by what happens when seemingly distinct creative worlds meet.
-                </p>
-              </div>
-            </article>
-
-            <!-- 02. SENSUAL (Stagger Low) -->
-            <article class="pillar-col-card stagger-low">
-              <span class="pillar-editorial-num">02</span>
-              <div class="pillar-editorial-frame reveal-on-scroll">
-                <img src="./assets/nami-coupe-cocktail.jpg" alt="Pillar 02: Sensual" class="pillar-editorial-img" loading="lazy">
-              </div>
-              <div class="pillar-editorial-info">
-                <h3 class="pillar-editorial-name">Sensual</h3>
-                <span class="pillar-editorial-tagline">Sensual, not seductive</span>
-                <p class="pillar-editorial-body">
-                  Nami communicates through the senses. Texture, colour, sound, taste, light, and movement are equally essential. A tactile world you experience deeply rather than simply observe.
-                </p>
-              </div>
-            </article>
-
-            <!-- 03. ELECTRIC (Stagger High) -->
-            <article class="pillar-col-card stagger-high">
-              <span class="pillar-editorial-num">03</span>
-              <div class="pillar-editorial-frame reveal-on-scroll">
-                <img src="./assets/nami-turntable-hands.jpg" alt="Pillar 03: Electric" class="pillar-editorial-img" loading="lazy">
-              </div>
-              <div class="pillar-editorial-info">
-                <h3 class="pillar-editorial-name">Electric</h3>
-                <span class="pillar-editorial-tagline">Electric, not chaotic</span>
-                <p class="pillar-editorial-body">
-                  An underlying pulse animates Nami after dark. Warm analog waveforms, rotary frequencies, and artist selector programming cultivate a living, dynamic nocturnal momentum.
-                </p>
-              </div>
-            </article>
-
-            <!-- 04. SOPHISTICATED (Stagger Low) -->
-            <article class="pillar-col-card stagger-low">
-              <span class="pillar-editorial-num">04</span>
-              <div class="pillar-editorial-frame reveal-on-scroll">
-                <img src="./assets/nami-carafe-pour.jpg" alt="Pillar 04: Sophisticated" class="pillar-editorial-img" loading="lazy">
-              </div>
-              <div class="pillar-editorial-info">
-                <h3 class="pillar-editorial-name">Sophisticated</h3>
-                <span class="pillar-editorial-tagline">Sophisticated, not precious</span>
-                <p class="pillar-editorial-body">
-                  There is meticulous craft behind every experimentation. Considered robata cooking, architectural acoustic dampening, and refined minimalism that understands quality without needing to proclaim it.
-                </p>
-              </div>
-            </article>
-
-            <!-- 05. PLAYFUL (Stagger High) -->
-            <article class="pillar-col-card stagger-high">
-              <span class="pillar-editorial-num">05</span>
-              <div class="pillar-editorial-frame reveal-on-scroll">
-                <img src="./assets/Event-bg1.jpg" alt="Pillar 05: Playful" class="pillar-editorial-img" loading="lazy">
-              </div>
-              <div class="pillar-editorial-info">
-                <h3 class="pillar-editorial-name">Playful</h3>
-                <span class="pillar-editorial-tagline">Playful, not childish</span>
-                <p class="pillar-editorial-body">
-                  We don’t take ourselves too seriously. Unexpected flavor harmonies, surreal audio flourishes, and playful acoustic nods give Nami an enduring sense of lightness and discovery.
-                </p>
-              </div>
-            </article>
-
-            <!-- 06. INCLUSIVE (Stagger Low) -->
-            <article class="pillar-col-card stagger-low">
-              <span class="pillar-editorial-num">06</span>
-              <div class="pillar-editorial-frame reveal-on-scroll">
-                <img src="./assets/nami-evening-crowd.jpg" alt="Pillar 06: Inclusive" class="pillar-editorial-img" loading="lazy">
-              </div>
-              <div class="pillar-editorial-info">
-                <h3 class="pillar-editorial-name">Inclusive</h3>
-                <span class="pillar-editorial-tagline">Exclusive taste, inclusive spirit</span>
-                <p class="pillar-editorial-body">
-                  At our core, Nami is built around community. Selectors, diners, artists, and nocturnal wanderers are not merely patrons; they actively become part of our shared cultural frequency.
-                </p>
-              </div>
-            </article>
-
-          </div>
-        </div>
       </div>
     </section>
 
@@ -2479,9 +2168,9 @@
           <span class="footer-col-label">NAVIGATE</span>
           <ul class="footer-nav-list">
             <li><a href="concept.html">Concept</a></li>
-            <li><a href="whats-on.html">What’s On</a></li>
-            <li><a href="drinks-food.html">Drinks &amp; Food</a></li>
             <li><a href="our-space.html">Our Space</a></li>
+            <li><a href="drinks-food.html">Drinks &amp; Food</a></li>
+            <li><a href="whats-on.html">What’s On</a></li>
             <li><a href="faqs.html">FAQs</a></li>
             <li><a href="javascript:void(0)" onclick="openReservationModal(event)">Reservation</a></li>
           </ul>
@@ -2656,51 +2345,6 @@
         allImgs.forEach(img => img.classList.remove('active'));
         if (activeImg) activeImg.classList.add('active');
       });
-    })();
-
-    // 3. Pinned Horizontal Scroll Engine for Six Brand Pillars
-    (function initHorizontalPillarsScroll() {
-      const container = document.getElementById('pillarsPinnedContainer');
-      const track = document.getElementById('pillarsTrack');
-      if (!container || !track) return;
-
-      let ticking = false;
-
-      function onScroll() {
-        if (!ticking) {
-          requestAnimationFrame(() => {
-            updatePillarsTranslate();
-            ticking = false;
-          });
-          ticking = true;
-        }
-      }
-
-      function updatePillarsTranslate() {
-        if (window.innerWidth <= 860) {
-          track.style.transform = 'none';
-          return;
-        }
-
-        const rect = container.getBoundingClientRect();
-        const totalScroll = container.offsetHeight - window.innerHeight;
-        if (totalScroll <= 0) return;
-
-        // Progress clamp 0..1
-        const scrollPassed = -rect.top;
-        const progress = Math.min(Math.max(scrollPassed / totalScroll, 0), 1);
-
-        // Maximum translation needed to show all 6 cards
-        const maxScroll = track.scrollWidth - window.innerWidth;
-        if (maxScroll > 0) {
-          const translateX = progress * maxScroll;
-          track.style.transform = `translateX(-${translateX}px)`;
-        }
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      updatePillarsTranslate();
     })();
 
     // 4. Subtle Fade-Move-Up Animation for Images (IntersectionObserver)
