@@ -2,7 +2,7 @@
  * NAMI Hi-Fi — Live WebGL Liquid Gradient Engine (Buttons + Headings)
  * - Floating Reservation CTA (.floating-reserve-cta / .floating-reserve-pill): Velvet Nightwave (with border, no shadow)
  * - All other gradient buttons: Midnight Rose Fold (borderless, no shadow)
- * - All gradient headings: Midnight Rose Fold (clipped text texture, motion: true)
+ * - All gradient headings: Midnight Rose Fold (native CSS gradient, static composite-safe on Safari/WebKit)
  */
 (function initNamiButtonGradients() {
   if (typeof window === "undefined" || window.__namiVelvetInit) return;
@@ -109,15 +109,41 @@
         background-color: #111318 !important;
       }
 
-      /* Gradient headings use Midnight Rose Fold clipped to text */
+      @keyframes namiRosefoldHeadingFlow {
+        0% { background-position: 12% 50%; }
+        50% { background-position: 88% 50%; }
+        100% { background-position: 12% 50%; }
+      }
+
+      /* Gradient headings use native CSS Midnight Rose Fold (zero data:image/png decode flicker in Safari) */
       [data-rosefold-heading="rosefold"] {
+        background-color: transparent !important;
+        background-image:
+          radial-gradient(62% 110% at 38% 36%, rgba(235, 165, 180, 0.72) 0%, rgba(196, 75, 86, 0.24) 48%, rgba(0, 0, 0, 0) 76%),
+          linear-gradient(118deg, #C8434A 0%, #DA626C 22%, #9B5478 44%, #35589E 68%, #0E58BE 88%, #2870D8 100%) !important;
         -webkit-background-clip: text !important;
         background-clip: text !important;
         color: transparent !important;
         -webkit-text-fill-color: transparent !important;
-        background-size: 100% 100% !important;
+        background-size: 160% 160% !important;
+        background-position: 22% 50%;
         background-repeat: no-repeat !important;
         display: inline-block;
+        transform: translateZ(0);
+        -webkit-transform: translateZ(0);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+
+      [data-rosefold-heading="rosefold"][data-rosefold-flow="1"] {
+        animation: namiRosefoldHeadingFlow 11s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        [data-rosefold-heading="rosefold"][data-rosefold-flow="1"] {
+          animation: none !important;
+          background-position: 22% 50% !important;
+        }
       }
 
       .nami-velvet-canvas {
@@ -310,14 +336,12 @@
   const buttonRecords = new Map();
   const headingEls = new Set();
 
-  /* Dedicated compact canvas for syncing Rose Fold onto clipped heading text */
-  const TEXT_W = 320;
-  const TEXT_H = 96;
-  const textCanvas = document.createElement("canvas");
-  textCanvas.width = TEXT_W;
-  textCanvas.height = TEXT_H;
-  const textCtx = textCanvas.getContext("2d");
-  let lastHeadingSyncMs = 0;
+  const ua = navigator.userAgent || "";
+  const vendor = navigator.vendor || "";
+  const isAppleWebKit =
+    (/Apple/i.test(vendor) && !/Chrome|Chromium|Edg|OPR/i.test(ua)) ||
+    /iPhone|iPad|iPod/i.test(ua) ||
+    (/Macintosh/i.test(ua) && "ontouchend" in document);
 
   function attachButton(btn, presetKey) {
     if (!btn || buttonRecords.has(btn)) return;
@@ -351,52 +375,16 @@
     document.querySelectorAll(HEADING_SELECTOR).forEach(el => {
       if (!headingEls.has(el)) {
         el.setAttribute("data-rosefold-heading", "rosefold");
+        if (!isAppleWebKit) {
+          el.setAttribute("data-rosefold-flow", "1");
+        }
         headingEls.add(el);
       }
     });
   }
 
-  function syncHeadingsFromRosefold(srcCanvas, nowMs, forceSync) {
-    if (!textCtx || headingEls.size === 0) return;
-    const visibleHeadings = [];
-    headingEls.forEach(el => {
-      if (el.isConnected && el.getBoundingClientRect().width > 0) {
-        visibleHeadings.push(el);
-      }
-    });
-    if (visibleHeadings.length === 0) return;
-    if (!forceSync && nowMs - lastHeadingSyncMs < 140) return;
-    lastHeadingSyncMs = nowMs;
-
-    /* Crop bright core ribbon band and guarantee readable luminance floor for #070707 backdrops */
-    textCtx.save();
-    textCtx.globalCompositeOperation = "source-over";
-    textCtx.filter = "brightness(1.18) contrast(1.03)";
-    textCtx.drawImage(srcCanvas, 0, Math.round(GL_H * 0.16), GL_W, Math.round(GL_H * 0.68), 0, 0, TEXT_W, TEXT_H);
-    textCtx.filter = "none";
-    textCtx.globalCompositeOperation = "lighten";
-    const floorGrad = textCtx.createLinearGradient(0, 0, TEXT_W, 0);
-    floorGrad.addColorStop(0.0, "#75333E");
-    floorGrad.addColorStop(0.46, "#563A5C");
-    floorGrad.addColorStop(1.0, "#1E5BB5");
-    textCtx.fillStyle = floorGrad;
-    textCtx.fillRect(0, 0, TEXT_W, TEXT_H);
-    textCtx.restore();
-
-    try {
-      const dataUrl = textCanvas.toDataURL("image/png");
-      const bgVal = `url("${dataUrl}")`;
-      visibleHeadings.forEach(el => {
-        el.style.backgroundImage = bgVal;
-      });
-    } catch (err) {
-      /* Fallback CSS gradient remains intact if dataURL fails */
-    }
-  }
-
-  function drawAll(timeVal, nowMs, forceHeadings) {
+  function drawAll(timeVal) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let rosefoldSrc = null;
 
     ["velvetwave", "rosefold"].forEach(presetKey => {
       const visibleRecs = [];
@@ -406,11 +394,9 @@
         }
       });
 
-      const needsHeadingRender = presetKey === "rosefold" && headingEls.size > 0;
-      if (visibleRecs.length === 0 && !needsHeadingRender) return;
+      if (visibleRecs.length === 0) return;
 
       const srcCanvas = renderMaster(PRESETS[presetKey], timeVal);
-      if (presetKey === "rosefold") rosefoldSrc = srcCanvas;
 
       visibleRecs.forEach(rec => {
         const targetW = Math.max(64, Math.min(Math.round(rec.btn.clientWidth * dpr), GL_W));
@@ -433,10 +419,6 @@
         rec.ctx.drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, targetW, targetH);
       });
     });
-
-    if (rosefoldSrc) {
-      syncHeadingsFromRosefold(rosefoldSrc, nowMs, forceHeadings);
-    }
   }
 
   function boot() {
@@ -448,22 +430,21 @@
 
     let simTime = 1.4;
     let lastNow = performance.now();
-    drawAll(simTime, lastNow, true);
+    drawAll(simTime);
 
     const observer = new MutationObserver(() => {
       scanElements();
-      drawAll(simTime, performance.now(), true);
     });
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "aria-hidden"] });
 
-    window.addEventListener("resize", () => drawAll(simTime, performance.now(), true), { passive: true });
+    window.addEventListener("resize", () => drawAll(simTime), { passive: true });
 
     if (enableMotion) {
       function tick(now) {
         if (!document.hidden) {
           const dt = Math.min((now - lastNow) / 1000, 0.1);
           simTime += dt * 0.45;
-          drawAll(simTime, now, false);
+          drawAll(simTime);
         }
         lastNow = now;
         requestAnimationFrame(tick);
