@@ -403,3 +403,498 @@
     font-size: 0.74rem;
   }
 }
+
+/* Mobile (767px and below): clean header, compact audio player, raised hero strap */
+@media (max-width: 767px) {
+  /* 1. Hide rotary circle knob menu in header on mobile across all pages */
+  .section-scroller {
+    display: none !important;
+  }
+
+  header.site-header {
+    padding: 1rem 1.25rem;
+  }
+
+  .header-nav-wrap {
+    gap: 0.75rem;
+  }
+
+  /* 2. Hide "On & On" track text and tighten gap between play button & equalizer circle */
+  .now-playing-text,
+  .now-playing-text .track-title,
+  .now-playing-text .track-artist,
+  .audio-pill-track,
+  .audio-pill-title,
+  .audio-pill-artist {
+    display: none !important;
+  }
+
+  .now-playing-widget {
+    bottom: 1rem;
+    left: 1rem;
+    gap: 0.35rem !important;
+    padding: 0.38rem 0.42rem 0.38rem 0.5rem !important;
+    min-height: 42px;
+  }
+
+  .floating-audio-pill {
+    bottom: 1rem !important;
+    left: 1rem !important;
+    gap: 0.45rem !important;
+    padding: 0.38rem 0.68rem 0.38rem 0.48rem !important;
+    min-height: 42px;
+  }
+
+  .btn-audio-toggle {
+    padding: 0.15rem;
+  }
+
+  .audio-badge-circle {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* 3. Raise hero "LISTENING BAR · DRINKS · FOOD" strap & scroll cue clear of bottom pills */
+  section.hero-entrance {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 540px;
+    padding: 2rem 1.25rem clamp(7.85rem, 14vh, 9rem);
+  }
+
+  .hero-welcome-strap {
+    margin-bottom: 0.1rem;
+  }
+
+  .hero-scroll-cue {
+    bottom: clamp(4.85rem, 8.8vh, 5.5rem);
+  }
+
+  /* 4. Redesign #philosophy (2nd section) on mobile with 4 staggered photo anchors */
+  .section-philosophy-minimal {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: clamp(240px, 56vw, 326px) 1.25rem clamp(254px, 64vw, 374px) !important;
+    align-items: center;
+  }
+
+  .philosophy-minimal-content {
+    width: 100%;
+    max-width: clamp(318px, 100%, 480px);
+    position: relative;
+    z-index: 5;
+  }
+
+  .philosophy-minimal-title {
+    max-width: clamp(295px, 80vw, 315px);
+    margin: 0 auto 1.15rem !important;
+    font-size: 32px !important;
+    line-height: 1.14;
+    text-wrap: balance;
+  }
+
+  .philosophy-minimal-desc {
+    font-size: clamp(14px, 3.6vw, 14px) !important;
+    line-height: 1.4 !important;
+    max-width: clamp(305px, 100%, 460px);
+    margin: 0 auto 1.75rem;
+  }
+
+  .btn-our-story {
+    padding: 0.78rem 2.35rem;
+    font-size: 0.78rem;
+  }
+
+  .phil-card {
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto;
+  }
+
+  /* Top-left: resør VU meter (slightly staggered lower than top-right card) */
+  .phil-card.phil-card-1 {
+    display: block !important;
+    top: clamp(78px, 19.5vw, 118px) !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: clamp(16px, 5.5%, 36px) !important;
+    width: clamp(90px, 24vw, 140px) !important;
+    height: clamp(114px, 30.5vw, 178px) !important;
+  }
+
+  /* Top-right: DJ at orange wood booth (higher than top-left card) */
+  .phil-card.phil-card-3 {
+    display: block !important;
+    top: clamp(36px, 8.5vw, 62px) !important;
+    right: clamp(20px, 8.5%, 44px) !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: clamp(92px, 24.5vw, 144px) !important;
+    height: clamp(116px, 31vw, 182px) !important;
+  }
+
+  /* Bottom-left: Cocktail & red horn speaker (lower than bottom-right card) */
+  .phil-card.phil-card-2 {
+    display: block !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: clamp(32px, 8vw, 56px) !important;
+    left: clamp(18px, 6.5%, 40px) !important;
+    width: clamp(106px, 28vw, 162px) !important;
+    height: clamp(128px, 33.5vw, 194px) !important;
+  }
+
+  /* Bottom-right: Guest dining table & highballs (staggered higher under CTA) */
+  .phil-card.phil-card-4 {
+    display: block !important;
+    top: auto !important;
+    right: clamp(16px, 5%, 34px) !important;
+    bottom: clamp(94px, 23.5vw, 142px) !important;
+    left: auto !important;
+    width: clamp(114px, 29.5vw, 170px) !important;
+    height: clamp(142px, 37vw, 212px) !important;
+  }
+
+  /* 5. Our Space (#space): 0px margin-bottom & 2-column image gallery on mobile */
+  .space-section {
+    padding-top: clamp(3.75rem, 8vh, 4.75rem);
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .space-header-row,
+  .space-header-block {
+    margin-bottom: 0 !important;
+    padding-bottom: 1.5rem;
+  }
+
+  .space-fine-rule {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .spin-gallery-fullbleed {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .spin-gallery-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 2px;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .spin-gallery-cell {
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  .spin-gallery-grid .spin-gallery-cell:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 2 / 1 !important;
+  }
+
+  /* Our Space sub-page (our-space.html): spacing + single-row 16px tabs matching Drinks & Food */
+  .gallery-page-wrap {
+    padding-top: clamp(5.5rem, 11vh, 7rem) !important;
+    padding-bottom: 0 !important;
+  }
+
+  .gallery-header-section {
+    margin-bottom: 1.75rem !important;
+  }
+
+  .gallery-page-desc {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .gallery-strips-wrapper {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .gallery-strips-wrapper .gallery-strip-row {
+    gap: 16px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .gallery-strips-wrapper .gallery-strip-row:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .gallery-filter-bar {
+    flex-wrap: nowrap !important;
+    gap: clamp(0.7rem, 3.85vw, 1.5rem) !important;
+    width: 100%;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    justify-content: center;
+  }
+
+  .gallery-filter-pill {
+    font-size: clamp(13.5px, 4.15vw, 16px) !important;
+    font-weight: 300 !important;
+    line-height: 1.2 !important;
+    padding: 0 0 6px 0 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0;
+  }
+
+  /* Drinks & Food (#menu): remove blank space below diptych images above horizontal line */
+  .menu-diptych-section {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .menu-diptych-stage,
+  .menu-diptych-grid {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* Keep horizontal page width strictly locked at viewport width on mobile */
+  html,
+  body {
+    overflow-x: clip !important;
+  }
+
+  .event-calendar-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* 6. Consistent typography across pages on mobile: H1 38px, Section H2 32px, sub-text 14px / 1.4, mesh-gradient + #c0c0c0 */
+  h1.concept-hero-title,
+  h1.menu-page-title,
+  h1.gallery-page-title,
+  h1.event-list-title,
+  h1.faq-display-title,
+  h1.ty-display-title,
+  h1.error-center-msg {
+    font-size: clamp(38px, 9.7vw, 38px) !important;
+    line-height: 1.12 !important;
+    color: #c0c0c0 !important;
+  }
+
+  .section-heading,
+  .philosophy-minimal-title,
+  .sounds-section-heading,
+  .closing-title,
+  .font-section-title,
+  .previous-events-heading,
+  h2.faq-display-title {
+    font-size: clamp(32px, 8.2vw, 32px) !important;
+    color: #c0c0c0 !important;
+  }
+
+  .closing-title .text-gradient {
+    background: var(--grad-rosefold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+  }
+
+  .section-body,
+  .concept-hero-desc,
+  .sounds-section-subhead,
+  .font-section-desc,
+  .closing-desc,
+  .menu-page-subhead,
+  .gallery-page-desc,
+  .event-list-subhead,
+  .contact-lead,
+  .ty-subtitle,
+  .error-subtitle {
+    font-size: clamp(14px, 3.6vw, 14px) !important;
+    line-height: 1.4 !important;
+  }
+
+  .private-space-desc {
+    line-height: 1.4 !important;
+  }
+
+  /* 7. Uniform 20px left/right container padding on mobile across all pages */
+  header.site-header {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .section-philosophy-minimal,
+  .space-header-row,
+  .space-header-block,
+  .menu-diptych-header,
+  .menu-diptych-card,
+  .menu-editorial-slide,
+  .event-list-header,
+  .event-list-action,
+  .media-mentions-container,
+  .event-calendar-section,
+  .previous-events-section,
+  .private-space-inner,
+  .concept-hero-content,
+  .sounds-section-header,
+  .feature-edge-content,
+  .concept-font-section,
+  .concept-closing-cta,
+  .menu-hero,
+  .menu-page-hero,
+  .menu-split-layout,
+  .gallery-header-section,
+  .gallery-strips-wrapper,
+  .faq-section,
+  .contact-section,
+  .ty-inner,
+  .error-center-overlay,
+  footer.site-footer {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .footer-mid-bar {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* 8. What's On at Nami (mobile): show day & time under title + right arrow */
+  .event-list-row {
+    grid-template-columns: auto minmax(0, 1fr) 36px !important;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 0.45rem 0.9rem !important;
+    padding: 1.25rem 20px !important;
+  }
+
+  .event-list-date {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    padding-top: 0.15rem;
+    font-size: 1.25rem !important;
+  }
+
+  .event-list-info {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .event-list-title {
+    font-size: 1.02rem !important;
+    line-height: 1.32 !important;
+    align-items: flex-start !important;
+    gap: 0.55rem !important;
+  }
+
+  .event-list-dot {
+    margin-top: 0.44em;
+  }
+
+  .event-list-time {
+    display: block !important;
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left !important;
+    justify-self: start;
+    padding-left: calc(6px + 0.55rem);
+    font-size: 0.82rem !important;
+  }
+
+  .event-list-time strong {
+    font-size: 0.82rem !important;
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .event-list-arrow {
+    display: flex !important;
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    width: 36px !important;
+    height: 36px !important;
+    align-self: center;
+    justify-self: end;
+  }
+
+  .event-list-arrow img {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  /* 9. In The News: tighten spacing above pagination dots on mobile */
+  .media-slide {
+    padding: 1rem 0 !important;
+    gap: 1.35rem !important;
+  }
+
+  .media-pagination {
+    margin-top: 0.75rem !important;
+  }
+
+  /* 10. Footer rotating vinyl: scale cleanly inside 20px mobile container without left/right crop */
+  .footer-vinyl-stage {
+    width: 100%;
+    height: clamp(135px, 38vw, 210px) !important;
+    overflow: hidden;
+  }
+
+  .footer-vinyl-crop {
+    width: clamp(270px, 76vw, 420px) !important;
+    height: clamp(270px, 76vw, 420px) !important;
+  }
+
+  /* 11. Mobile hamburger drawer (#menuDrawer): 20px padding + 2x2 info grid across all pages */
+  #menuDrawer {
+    padding: 20px !important;
+  }
+
+  .drawer-middle {
+    padding: 0.75rem 0 !important;
+    gap: 1rem !important;
+  }
+
+  .drawer-nav-item {
+    font-size: clamp(1.75rem, 7vw, 2.2rem) !important;
+    gap: 1rem !important;
+  }
+
+  .drawer-bottom-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.1rem 1rem !important;
+    padding-top: 1.15rem !important;
+  }
+
+  .drawer-info-col {
+    min-width: 0;
+  }
+
+  .drawer-info-col p,
+  .drawer-info-col a {
+    font-size: 0.84rem !important;
+    line-height: 1.4 !important;
+  }
+
+  /* 12. Drinks & Food page (drinks-food.html): disable sticky tabs, bg, HR line & blur on mobile */
+  .menu-sidebar {
+    position: static !important;
+    top: auto !important;
+    z-index: auto !important;
+    background: transparent !important;
+    border-bottom: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 1.5rem 0 0.75rem !important;
+  }
+
+  .menu-panels .menu-panel-section:first-child {
+    padding-top: 1.25rem !important;
+  }
+}
+
+/* Remove letter-spacing from footer copyright bar across all viewports and pages */
+.footer-mid-bar,
+.footer-mid-bar span,
+.footer-mid-bar a {
+  letter-spacing: normal !important;
+}

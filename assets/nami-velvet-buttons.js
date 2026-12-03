@@ -64,6 +64,7 @@
     ".previous-events-heading .grad-text",
     ".faq-display-title .text-gradient",
     ".sounds-section-heading .text-gradient",
+    ".closing-title .text-gradient",
     ".error-center-msg .text-gradient",
     ".ty-display-title .grad-accent"
   ].join(", ");
