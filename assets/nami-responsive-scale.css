@@ -1,0 +1,405 @@
+/**
+ * NAMI Hi-Fi — Responsive Scale & Tablet/Laptop Harmonization (768px–1380px)
+ * Aligns 1366px laptops and 768px–1024px iPad/tablet proportions with the 1512px+ desktop layout,
+ * while preserving desktop 2-column splits down to 768px and leaving <768px mobile untouched.
+ */
+
+/* =========================================================
+   LAPTOP VIEWPORTS (1025px – 1380px, e.g. 1366x768, 1280x800)
+   ========================================================= */
+@media (min-width: 1025px) and (max-width: 1380px) {
+  html {
+    font-size: 14px;
+  }
+
+  header.site-header {
+    padding: 1.25rem 2.25rem;
+  }
+
+  .brand-mark-img {
+    height: clamp(24px, 2.2vw, 29px);
+  }
+
+  /* Scale Philosophy corner cards cleanly on 1366px/1280px frames */
+  .phil-card-1 {
+    width: clamp(160px, 15vw, 215px);
+    height: clamp(200px, 18.5vw, 265px);
+  }
+
+  .phil-card-2 {
+    width: clamp(124px, 11vw, 156px);
+    height: clamp(154px, 13.8vw, 196px);
+  }
+
+  .phil-card-3 {
+    width: clamp(128px, 11.4vw, 162px);
+    height: clamp(160px, 14.2vw, 202px);
+  }
+
+  .phil-card-4 {
+    width: clamp(170px, 16vw, 228px);
+    height: clamp(210px, 19.5vw, 280px);
+  }
+
+  .menu-diptych-card {
+    height: clamp(360px, 50vh, 460px);
+  }
+
+  .event-list-row {
+    padding-left: max(clamp(2rem, 5vw, 5rem), calc((100% - 1024px) / 2 + clamp(2rem, 5vw, 5rem)));
+    padding-right: max(clamp(2rem, 5vw, 5rem), calc((100% - 1024px) / 2 + clamp(2rem, 5vw, 5rem)));
+  }
+}
+
+/* Additional vertical tightening on shorter laptop heights (e.g. 1366x768) */
+@media (min-width: 1025px) and (max-width: 1380px) and (max-height: 820px) {
+  .space-section {
+    padding-top: clamp(3.75rem, 6.5vh, 5.25rem);
+    padding-bottom: 0;
+  }
+
+  .menu-diptych-section,
+  .event-list-section,
+  .section-media-mentions {
+    padding-top: clamp(3.75rem, 6.5vh, 5.25rem);
+    padding-bottom: clamp(3.75rem, 6.5vh, 5.25rem);
+  }
+
+  footer.site-footer {
+    padding-top: clamp(3.75rem, 6.5vh, 5.25rem);
+  }
+
+  .menu-diptych-header,
+  .event-list-header {
+    margin-bottom: clamp(1.75rem, 3.2vh, 2.5rem);
+  }
+
+  .event-list-action {
+    margin-top: 2.5rem;
+  }
+
+  .drawer-image-card {
+    height: clamp(310px, 54vh, 450px);
+  }
+
+  .sound-carousel-viewport {
+    height: clamp(320px, 52vh, 480px);
+  }
+
+  .faq-hero,
+  .menu-hero,
+  .event-calendar-section {
+    padding-top: clamp(6rem, 11vh, 8.25rem);
+  }
+
+  .cal-cell {
+    min-height: clamp(104px, 14vh, 132px);
+  }
+}
+
+/* =========================================================
+   TABLET & iPAD VIEWPORTS (768px – 1024px)
+   13px root scale + preserved desktop 2-column splits
+   ========================================================= */
+@media (min-width: 768px) and (max-width: 1024px) {
+  html {
+    font-size: 13px;
+  }
+
+  header.site-header {
+    padding: 1.15rem 1.75rem;
+  }
+
+  .brand-mark-img {
+    height: clamp(23px, 2.5vw, 27px);
+  }
+
+  .header-nav-wrap {
+    gap: 1.35rem;
+  }
+
+  .scroller-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .now-playing-widget {
+    bottom: 1.25rem;
+    left: 1.5rem;
+  }
+
+  .floating-reserve-cta {
+    bottom: 1.25rem;
+    right: 1.5rem;
+  }
+
+  /* Open Drawer: keep 2-column layout scaled down */
+  .drawer-middle {
+    grid-template-columns: 1fr minmax(240px, 37vw);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .drawer-image-wrap {
+    display: flex;
+  }
+
+  .drawer-image-card {
+    width: 100%;
+    height: clamp(290px, 40vw, 430px);
+  }
+
+  .drawer-nav-item {
+    font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+    gap: 1.1rem;
+  }
+
+  /* Home Philosophy (#philosophy): preserve 4-corner scatter cleanly at 768px-1024px */
+  .section-philosophy-minimal {
+    height: clamp(580px, 84vh, 780px);
+    min-height: 560px;
+    max-height: 820px;
+    padding: 0 2rem;
+  }
+
+  .philosophy-minimal-content {
+    max-width: clamp(360px, 50vw, 520px);
+  }
+
+  .philosophy-minimal-title {
+    font-size: clamp(2rem, 3.6vw, 2.95rem);
+  }
+
+  .phil-card {
+    transform: scale(1);
+  }
+
+  .phil-card-1 {
+    width: clamp(114px, 14.5vw, 165px);
+    height: clamp(142px, 18vw, 205px);
+  }
+
+  .phil-card-2 {
+    width: clamp(92px, 11.5vw, 130px);
+    height: clamp(115px, 14.5vw, 162px);
+  }
+
+  .phil-card-3 {
+    width: clamp(96px, 11.8vw, 134px);
+    height: clamp(118px, 14.8vw, 166px);
+  }
+
+  .phil-card-4 {
+    width: clamp(120px, 15.2vw, 174px);
+    height: clamp(148px, 19vw, 214px);
+  }
+
+  /* Section spacings & 3-column / 2-column grids on Home & Option 1 */
+  .space-section {
+    padding-top: clamp(3.75rem, 6.5vh, 5.5rem);
+    padding-bottom: 0;
+  }
+
+  .menu-diptych-section,
+  .event-list-section,
+  .section-media-mentions {
+    padding-top: clamp(3.75rem, 6.5vh, 5.5rem);
+    padding-bottom: clamp(3.75rem, 6.5vh, 5.5rem);
+  }
+
+  .menu-diptych-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .menu-diptych-card {
+    height: clamp(290px, 40vh, 385px);
+    min-height: 270px;
+  }
+
+  .menu-diptych-title {
+    font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+  }
+
+  .spin-gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .event-list-row {
+    grid-template-columns: auto 1fr auto 42px;
+    gap: 0 clamp(1.15rem, 2.5vw, 2rem);
+    padding-top: 1.55rem;
+    padding-bottom: 1.55rem;
+    padding-left: max(clamp(2rem, 5vw, 5rem), calc((100% - 1024px) / 2 + clamp(2rem, 5vw, 5rem)));
+    padding-right: max(clamp(2rem, 5vw, 5rem), calc((100% - 1024px) / 2 + clamp(2rem, 5vw, 5rem)));
+  }
+
+  /* Option 1 (index.html) Menu 2-column showcase */
+  .menu-sticky-stage {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .menu-panel-hero {
+    display: block;
+  }
+
+  /* Concept Page: keep Our Sounds 2-column split */
+  .feature-edge-row,
+  .feature-edge-row.image-left,
+  .feature-edge-row.image-right {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .feature-edge-media {
+    flex: 0 0 50vw;
+    width: 50vw;
+  }
+
+  .feature-edge-content {
+    width: 50vw;
+    flex: 1 1 0;
+    padding: clamp(1.75rem, 3vw, 2.75rem);
+  }
+
+  .sound-carousel-viewport {
+    height: clamp(280px, 40vh, 420px);
+  }
+
+  /* Drinks & Food Page: keep Sticky 2-column split */
+  .menu-hero {
+    padding: clamp(6rem, 12vh, 8.5rem) 1.5rem clamp(2rem, 4vh, 3rem);
+  }
+
+  .menu-split-layout {
+    flex-direction: row;
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    padding: 0 clamp(1.25rem, 3vw, 2rem);
+    max-width: 100%;
+  }
+
+  .menu-sidebar {
+    position: sticky;
+    top: 0;
+    flex: 0 0 clamp(128px, 18vw, 155px);
+    width: clamp(128px, 18vw, 155px);
+    height: 100vh;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: none;
+    background: transparent;
+    padding: clamp(5.5rem, 14vh, 8.5rem) clamp(0.85rem, 1.5vw, 1.4rem) 80px 0;
+  }
+
+  .sidebar-nav {
+    flex-direction: column;
+    gap: clamp(1rem, 2vh, 1.5rem);
+  }
+
+  .sidebar-nav-item {
+    font-size: clamp(15px, 1.6vw, 18px);
+  }
+
+  .menu-panels {
+    flex: 1 1 0;
+    max-width: 560px;
+  }
+
+  .menu-panel-section {
+    min-height: auto;
+    padding: clamp(3rem, 6vh, 4.5rem) 0;
+  }
+
+  /* FAQs Page: keep sticky left image & contact 2-column splits */
+  .faq-hero {
+    padding: clamp(6.25rem, 12vh, 8.5rem) 1.5rem clamp(2.5rem, 4.5vh, 3.5rem);
+  }
+
+  .faq-body-split {
+    grid-template-columns: minmax(250px, 0.42fr) minmax(0, 0.58fr);
+    gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+
+  .faq-mesh-panel {
+    grid-column: 1;
+    height: 100%;
+    min-height: 360px;
+    margin-bottom: 0;
+  }
+
+  .faq-sticky-stage {
+    position: sticky;
+    top: clamp(5.5rem, 12vh, 7.5rem);
+  }
+
+  .faq-bar-frame {
+    aspect-ratio: 3 / 4;
+    max-height: calc(100vh - 8.5rem);
+  }
+
+  .faq-accordion {
+    grid-column: 2;
+  }
+
+  .contact-split-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+
+  .contact-photo-frame {
+    min-height: 360px;
+  }
+
+  .enq-row-2 {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.15rem;
+  }
+
+  /* Our Space Gallery Strips: keep multi-column flex rows */
+  .gallery-strips-wrapper {
+    padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .gallery-strip-row {
+    flex-direction: row;
+    height: clamp(210px, 27vh, 310px);
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .gallery-strip-row.panoramic-row {
+    height: clamp(250px, 34vh, 360px);
+  }
+
+  /* What's On Calendar & Previous Events */
+  .event-calendar-section {
+    padding: clamp(5.5rem, 10vh, 7.5rem) 1.5rem 3rem;
+  }
+
+  .cal-grid-table {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .cal-cell {
+    min-height: clamp(86px, 11.5vh, 118px);
+    padding: 0.55rem 0.45rem;
+  }
+
+  .prev-event-card {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+
+  /* Footer scaling down cleanly at 768px-1024px */
+  footer.site-footer {
+    padding: clamp(3.75rem, 6.5vh, 5.5rem) clamp(1.5rem, 3.5vw, 2.5rem) 0;
+  }
+
+  .footer-top-grid {
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .btn-whatsapp-footer {
+    padding: 0.62rem 1.05rem;
+    font-size: 0.74rem;
+  }
+}

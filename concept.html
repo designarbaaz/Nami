@@ -512,7 +512,7 @@
       line-height: 1.5;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 767px) {
       .drawer-middle { grid-template-columns: 1fr; }
       .drawer-image-wrap { display: none; }
     }
@@ -1722,6 +1722,15 @@
         width: 38px;
         height: 38px;
       }
+      .sound-carousel-arrow {
+        width: 38px;
+        height: 38px;
+      }
+      .sound-carousel-arrow.prev { left: 0.75rem; }
+      .sound-carousel-arrow.next { right: 0.75rem; }
+    }
+
+    @media (max-width: 767px) {
       .drawer-middle {
         grid-template-columns: 1fr;
       }
@@ -1748,12 +1757,6 @@
         height: 46vh;
         min-height: 300px;
       }
-      .sound-carousel-arrow {
-        width: 38px;
-        height: 38px;
-      }
-      .sound-carousel-arrow.prev { left: 0.75rem; }
-      .sound-carousel-arrow.next { right: 0.75rem; }
       .feature-edge-content {
         width: 100%;
         max-width: 100%;
@@ -1820,6 +1823,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="./assets/nami-responsive-scale.css?v=3">
 </head>
 <body>
 
