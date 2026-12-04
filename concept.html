@@ -1563,6 +1563,7 @@
       max-width: 520px;
       background: #0B0B0E;
       border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 0;
       padding: 2.25rem 2.25rem 2rem;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(244, 143, 36, 0.08);
       transform: translateY(24px) scale(0.98);
@@ -1823,7 +1824,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./assets/nami-responsive-scale.css?v=29">
+  <link rel="stylesheet" href="./assets/nami-responsive-scale.css?v=30">
 </head>
 <body>
 
@@ -2257,52 +2258,63 @@
     <div class="reservation-modal-panel">
       <div class="reservation-modal-header">
         <div>
-          <span class="reserve-eyebrow">RESERVATION · EAT APP</span>
-          <h3 class="reserve-modal-title">Book Experience</h3>
+          <span class="reserve-eyebrow">RESERVE A TABLE</span>
+          <h3 class="reserve-modal-title">Table <span style="background: var(--grad-rosefold); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Reservation</span></h3>
         </div>
         <button type="button" class="reserve-modal-close" onclick="closeReservationModal()" aria-label="Close modal">
           <img src="./assets/close.svg" alt="Close" width="14" height="14" style="display:block; pointer-events:none;">
         </button>
       </div>
       <p class="reserve-modal-desc">
-        Select your date, party size, and session. We will instantly redirect you to our Eat App booking portal.
+        Experience intimate sound-mapped culinary and listening sessions at NAMI Bandra West.
       </p>
 
-      <form class="reservation-form" onsubmit="handleReserveSubmit(event)">
+      <form id="reservationForm" class="reservation-form" onsubmit="handleReservationSubmit(event)">
         <div class="form-row">
           <div class="form-group">
-            <label for="resDate">Date</label>
+            <label for="resDate">DATE</label>
             <input type="date" id="resDate" class="res-input" required>
           </div>
           <div class="form-group">
-            <label for="resGuests">Guests</label>
-            <select id="resGuests" class="res-input">
-              <option value="1">1 Guest</option>
+            <label for="resGuests">GUESTS</label>
+            <select id="resGuests" class="res-input" required>
+              <option value="1">1 Guest (Solo Listening)</option>
               <option value="2" selected>2 Guests</option>
               <option value="3">3 Guests</option>
               <option value="4">4 Guests</option>
               <option value="5">5 Guests</option>
-              <option value="6">6+ Guests</option>
+              <option value="6+">6+ Guests (Private Area)</option>
             </select>
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="resTime">Session</label>
-            <select id="resTime" class="res-input">
-              <option value="19:00">19:00 · Early Listening</option>
-              <option value="20:30" selected>20:30 · Prime Listening</option>
-              <option value="22:30">22:30 · Late Vinyl Session</option>
+            <label for="resSession">SESSION / TIME</label>
+            <select id="resSession" class="res-input" required>
+              <option value="19:30 – Dinner &amp; First Session">19:30 – Dinner &amp; First Session</option>
+              <option value="21:30 – Hi-Fi Listening Focus" selected>21:30 – Hi-Fi Listening Focus</option>
+              <option value="23:30 – Nocturnal Sound &amp; Cocktails">23:30 – Nocturnal Sound &amp; Cocktails</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="resSeating">Seating</label>
-            <select id="resSeating" class="res-input">
-              <option value="counter" selected>Hi-Fi Counter</option>
-              <option value="dining">Robata Dining</option>
-              <option value="booth">Acoustic Booth</option>
+            <label for="resZone">SEATING ZONE</label>
+            <select id="resZone" class="res-input" required>
+              <option value="Hi-Fi Listening Room" selected>Hi-Fi Listening Room</option>
+              <option value="Cocktail Bar Counter">Cocktail Bar Counter</option>
+              <option value="Tatami Acoustic Nook">Tatami Acoustic Nook</option>
             </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="resName">NAME</label>
+            <input type="text" id="resName" placeholder="Your name" required class="res-input">
+          </div>
+          <div class="form-group">
+            <label for="resContact">CONTACT / PHONE</label>
+            <input type="tel" id="resContact" placeholder="+91 98765 43210" required class="res-input">
           </div>
         </div>
 
@@ -2450,19 +2462,21 @@
       document.body.style.overflow = '';
     }
 
-    function handleReserveSubmit(e) {
+    function handleReservationSubmit(e) {
       e.preventDefault();
       const date = document.getElementById('resDate')?.value || '';
       const guests = document.getElementById('resGuests')?.value || '';
-      const time = document.getElementById('resTime')?.value || '';
-      const seating = document.getElementById('resSeating')?.value || '';
+      const session = document.getElementById('resSession')?.value || '';
+      const zone = document.getElementById('resZone')?.value || '';
+      const name = document.getElementById('resName')?.value || '';
       closeReservationModal();
       const params = new URLSearchParams({
         type: 'reservation',
+        name,
         date,
         guests,
-        time,
-        seating
+        time: session,
+        seating: zone
       });
       window.location.href = `thank-you.html?${params.toString()}`;
     }
