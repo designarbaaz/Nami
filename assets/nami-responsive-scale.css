@@ -1154,6 +1154,7 @@
   .reservation-form .form-group {
     gap: 0.25rem !important;
     min-width: 0;
+    max-width: 100%;
   }
 
   .reservation-form .form-group label {
@@ -1165,17 +1166,33 @@
   }
 
   .reservation-form .res-input {
-    padding: 0.56rem 0.7rem !important;
+    padding: 0 0.7rem !important;
     font-size: 0.82rem !important;
-    height: 38px;
-    min-width: 0;
-    max-width: 100%;
+    height: 40px !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
     box-sizing: border-box;
   }
 
+  .reservation-form input[type="date"].res-input {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    overflow: hidden !important;
+  }
+
+  .reservation-form select.res-input {
+    padding: 0 2.05rem 0 0.7rem !important;
+    background-position: right 0.65rem center;
+    background-size: 14px 14px;
+  }
+
   .reservation-form textarea.res-input {
-    height: auto;
-    min-height: 68px;
+    height: auto !important;
+    min-height: 68px !important;
+    padding: 0.56rem 0.7rem !important;
   }
 
   .btn-confirm-reserve {
@@ -1185,10 +1202,130 @@
   }
 }
 
-/* Global viewport safety for reservation & inquiry modals across all pages */
+/* Global Safari (macOS + iOS) form normalization & modal viewport safety across all pages */
 .reservation-modal-panel {
+  max-width: 560px;
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
+}
+
+.reservation-form .form-row,
+.enq-row-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.reservation-form .form-group,
+.enquiry-form .enq-field {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.reservation-form .res-input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 42px;
+  padding: 0 0.75rem;
+  font-size: 0.84rem;
+  line-height: 40px;
+  border-radius: 0 !important;
+  box-sizing: border-box;
+  text-align: left;
+  color-scheme: dark;
+}
+
+.reservation-form input[type="date"].res-input {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  line-height: normal;
+  overflow: hidden;
+}
+
+.reservation-form input[type="date"].res-input::-webkit-date-and-time-value {
+  text-align: left;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.reservation-form input[type="date"].res-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+  opacity: 0.75;
+  margin-left: auto;
+  cursor: pointer;
+}
+
+.reservation-form select.res-input {
+  background-image: url("./Arrow-down.svg");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 15px 15px;
+  padding-right: 2.15rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.reservation-form select.res-input::-ms-expand {
+  display: none;
+}
+
+.enquiry-form .enq-select::-ms-expand {
+  display: none;
+}
+
+@supports (appearance: base-select) {
+  .reservation-form select.res-input,
+  .enquiry-form .enq-select {
+    appearance: base-select;
+    align-items: center;
+  }
+
+  .reservation-form select.res-input::picker-icon,
+  .enquiry-form .enq-select::picker-icon {
+    display: none;
+  }
+
+  .reservation-form select.res-input::picker(select),
+  .enquiry-form .enq-select::picker(select) {
+    appearance: base-select;
+    background: #121216;
+    color: #c0c0c0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0;
+  }
+}
+
+.reservation-form select.res-input option {
+  background: #121216;
+  color: #c0c0c0;
+}
+
+.reservation-form textarea.res-input {
+  height: auto;
+  min-height: 82px;
+  padding: 0.72rem 0.75rem;
+  line-height: 1.45;
+}
+
+.enquiry-form .enq-input,
+.enquiry-form .enq-select,
+.enquiry-form .enq-textarea {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 0 !important;
+  box-sizing: border-box;
+  color-scheme: dark;
 }
 
 /* Remove letter-spacing from footer copyright bar across all viewports and pages */
