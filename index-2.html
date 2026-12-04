@@ -3039,7 +3039,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="./assets/nami-responsive-scale.css?v=19">
+  <link rel="stylesheet" href="./assets/nami-responsive-scale.css?v=26">
 </head>
 <body>
 
@@ -3215,10 +3215,28 @@
        HERO ENTRANCE (Exact Reference Match: Center Big Logo)
        ========================================================= -->
   <section id="hero" class="hero-entrance">
-    <!-- Looping Loader Banner Video Background (Safari-Optimized, Audio-Free) -->
-    <video class="hero-bg-media" autoplay muted loop playsinline webkit-playsinline x-webkit-airplay="deny" disablepictureinpicture preload="auto">
-      <source src="./assets/Loader-banner.mp4" type="video/mp4">
-    </video>
+    <!-- Looping Loader Banner Video Background (Safari-Optimized, Audio-Free, Mobile/Desktop Source) -->
+    <video class="hero-bg-media" id="heroBgVideo" data-desktop-src="./assets/Loader-banner.mp4" data-mobile-src="./assets/M-Loader-banner.mp4" autoplay muted loop playsinline webkit-playsinline x-webkit-airplay="deny" disablepictureinpicture preload="auto"></video>
+    <script>
+      (function () {
+        var v = document.getElementById('heroBgVideo');
+        if (!v) return;
+        var mq = window.matchMedia('(max-width: 767px)');
+        function syncHeroVideo() {
+          var target = mq.matches ? v.getAttribute('data-mobile-src') : v.getAttribute('data-desktop-src');
+          if (target && v.getAttribute('data-active-src') !== target) {
+            v.setAttribute('data-active-src', target);
+            v.src = target;
+            v.load();
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+          }
+        }
+        syncHeroVideo();
+        if (mq.addEventListener) mq.addEventListener('change', syncHeroVideo);
+        else if (mq.addListener) mq.addListener(syncHeroVideo);
+      })();
+    </script>
 
     <div class="hero-content">
       <!-- Short Subtitle Uppercase -->

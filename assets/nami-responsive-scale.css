@@ -457,12 +457,19 @@
     height: 28px;
   }
 
-  /* 3. Raise hero "LISTENING BAR · DRINKS · FOOD" strap & scroll cue clear of bottom pills */
+  /* 3. Mobile hero banner video framing + raised strap & scroll cue clear of bottom pills */
   section.hero-entrance {
     height: 100vh;
     height: 100dvh;
     min-height: 540px;
-    padding: 2rem 1.25rem clamp(7.85rem, 14vh, 9rem);
+    padding: 2rem 20px clamp(7.85rem, 14vh, 9rem);
+  }
+
+  section.hero-entrance .hero-bg-media {
+    top: -4% !important;
+    height: 108% !important;
+    object-fit: cover !important;
+    object-position: center 46% !important;
   }
 
   .hero-welcome-strap {
@@ -473,12 +480,12 @@
     bottom: clamp(4.85rem, 8.8vh, 5.5rem);
   }
 
-  /* 4. Redesign #philosophy (2nd section) on mobile with 4 staggered photo anchors */
+  /* 4. Compact #philosophy (2nd section) on mobile without scattered photos */
   .section-philosophy-minimal {
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
-    padding: clamp(240px, 56vw, 326px) 1.25rem clamp(254px, 64vw, 374px) !important;
+    padding: clamp(4.25rem, 9vh, 5.25rem) 20px !important;
     align-items: center;
   }
 
@@ -490,9 +497,7 @@
   }
 
   .philosophy-minimal-title {
-    max-width: clamp(295px, 80vw, 315px);
     margin: 0 auto 1.15rem !important;
-    font-size: 32px !important;
     line-height: 1.14;
     text-wrap: balance;
   }
@@ -509,54 +514,13 @@
     font-size: 0.78rem;
   }
 
-  .phil-card {
-    transform: none !important;
-    opacity: 1 !important;
-    pointer-events: auto;
-  }
-
-  /* Top-left: resør VU meter (slightly staggered lower than top-right card) */
-  .phil-card.phil-card-1 {
-    display: block !important;
-    top: clamp(78px, 19.5vw, 118px) !important;
-    right: auto !important;
-    bottom: auto !important;
-    left: clamp(16px, 5.5%, 36px) !important;
-    width: clamp(90px, 24vw, 140px) !important;
-    height: clamp(114px, 30.5vw, 178px) !important;
-  }
-
-  /* Top-right: DJ at orange wood booth (higher than top-left card) */
-  .phil-card.phil-card-3 {
-    display: block !important;
-    top: clamp(36px, 8.5vw, 62px) !important;
-    right: clamp(20px, 8.5%, 44px) !important;
-    bottom: auto !important;
-    left: auto !important;
-    width: clamp(92px, 24.5vw, 144px) !important;
-    height: clamp(116px, 31vw, 182px) !important;
-  }
-
-  /* Bottom-left: Cocktail & red horn speaker (lower than bottom-right card) */
-  .phil-card.phil-card-2 {
-    display: block !important;
-    top: auto !important;
-    right: auto !important;
-    bottom: clamp(32px, 8vw, 56px) !important;
-    left: clamp(18px, 6.5%, 40px) !important;
-    width: clamp(106px, 28vw, 162px) !important;
-    height: clamp(128px, 33.5vw, 194px) !important;
-  }
-
-  /* Bottom-right: Guest dining table & highballs (staggered higher under CTA) */
+  .phil-scatter-wrap,
+  .phil-card,
+  .phil-card.phil-card-1,
+  .phil-card.phil-card-2,
+  .phil-card.phil-card-3,
   .phil-card.phil-card-4 {
-    display: block !important;
-    top: auto !important;
-    right: clamp(16px, 5%, 34px) !important;
-    bottom: clamp(94px, 23.5vw, 142px) !important;
-    left: auto !important;
-    width: clamp(114px, 29.5vw, 170px) !important;
-    height: clamp(142px, 37vw, 212px) !important;
+    display: none !important;
   }
 
   /* 5. Our Space (#space): 0px margin-bottom & 2-column image gallery on mobile */
@@ -838,13 +802,13 @@
   /* 10. Footer rotating vinyl: scale cleanly inside 20px mobile container without left/right crop */
   .footer-vinyl-stage {
     width: 100%;
-    height: clamp(135px, 38vw, 210px) !important;
+    height: clamp(115px, 32vw, 180px) !important;
     overflow: hidden;
   }
 
   .footer-vinyl-crop {
-    width: clamp(270px, 76vw, 420px) !important;
-    height: clamp(270px, 76vw, 420px) !important;
+    width: clamp(230px, 64vw, 360px) !important;
+    height: clamp(230px, 64vw, 360px) !important;
   }
 
   /* 11. Mobile hamburger drawer (#menuDrawer): 20px padding + 2x2 info grid across all pages */
@@ -893,6 +857,338 @@
   .menu-panels .menu-panel-section:first-child {
     padding-top: 1.25rem !important;
   }
+
+  /* 13. What's On Event Calendar (whats-on.html): compact mobile grid + stacked agenda matching desktop UI */
+  .cal-month-heading {
+    width: 100%;
+    text-align: center !important;
+    font-size: 1.25rem !important;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    margin: 0 0 1rem !important;
+  }
+
+  .cal-scroll-hint {
+    display: none !important;
+  }
+
+  .cal-grid-scroll-wrap {
+    overflow-x: visible !important;
+    padding-bottom: 0 !important;
+  }
+
+  .cal-grid-table {
+    min-width: 0 !important;
+    width: 100% !important;
+    border: 1px solid rgba(255, 255, 255, 0.38) !important;
+    border-radius: 0 !important;
+    background: rgba(10, 10, 10, 0.25) !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+  }
+
+  .cal-dow-row {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.38) !important;
+  }
+
+  .cal-dow-col {
+    padding: 0.65rem 0.2rem !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.38) !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    color: #c0c0c0 !important;
+  }
+
+  .cal-dow-col:last-child {
+    border-right: none !important;
+  }
+
+  .cal-days-grid {
+    grid-auto-rows: auto !important;
+  }
+
+  .cal-cell {
+    aspect-ratio: 1 / 1;
+    min-height: 44px !important;
+    padding: 0.38rem 0.42rem !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.38) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.38) !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    overflow: hidden !important;
+  }
+
+  .cal-cell:not(.has-event) {
+    background: transparent !important;
+  }
+
+  .cal-cell:nth-child(7n) {
+    border-right: none !important;
+  }
+
+  .cal-cell:nth-child(n+29) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.38) !important;
+  }
+
+  .cal-cell-top {
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    gap: 0 !important;
+  }
+
+  .cal-cell-num {
+    width: auto !important;
+    height: auto !important;
+    border-radius: 0 !important;
+    font-size: 0.9rem !important;
+    font-weight: 800 !important;
+    color: #c0c0c0 !important;
+    opacity: 0.95 !important;
+  }
+
+  .cal-cell.has-event .cal-cell-num {
+    opacity: 1 !important;
+  }
+
+  .cal-cell .cal-badge,
+  .cal-cell .cal-event-body {
+    display: none !important;
+  }
+
+  .cal-cell.has-event:hover {
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .cal-cell.has-event.is-headline {
+    outline: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+    outline-offset: -2px;
+  }
+
+  .cal-cell.has-event.is-active-event {
+    outline: 2px solid #FFFFFF !important;
+    outline-offset: -2px;
+  }
+
+  .cal-mobile-agenda {
+    display: flex !important;
+    flex-direction: column;
+    width: 100%;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .cal-agenda-item {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    padding: 1.5rem 0.85rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 0 !important;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.18s ease;
+  }
+
+  .cal-agenda-item:last-child {
+    border-bottom: none;
+  }
+
+  .cal-agenda-item.is-active-event {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 0 !important;
+  }
+
+  .cal-agenda-dot {
+    width: auto;
+    height: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    border-radius: 0 !important;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #c0c0c0;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .cal-agenda-dot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--grad-primary);
+    flex-shrink: 0;
+  }
+
+  .cal-agenda-item.grad-variant-primary .cal-agenda-dot::before {
+    background: var(--grad-primary);
+  }
+
+  .cal-agenda-item.grad-variant-resonance .cal-agenda-dot::before {
+    background: var(--grad-resonance);
+  }
+
+  .cal-agenda-item.grad-variant-flare .cal-agenda-dot::before {
+    background: linear-gradient(135deg, #08437F 0%, #03254C 50%, #021426 100%);
+  }
+
+  .cal-agenda-item.is-active-event .cal-agenda-dot {
+    color: #FFFFFF;
+  }
+
+  .cal-agenda-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .cal-agenda-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: var(--c-orange);
+    text-transform: uppercase;
+    line-height: 1.25;
+  }
+
+  .cal-agenda-title {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #c0c0c0;
+    line-height: 1.2;
+  }
+
+  .cal-agenda-meta {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.3;
+  }
+
+  #calColumnPopup.cal-column-popup {
+    position: fixed !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) scale(0.96);
+    width: calc(100vw - 40px) !important;
+    max-width: 390px !important;
+    height: auto !important;
+    max-height: 82vh !important;
+    background: #0B0B0B !important;
+    border-radius: 0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.38) !important;
+    box-shadow: none !important;
+    z-index: 950 !important;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  #calColumnPopup.cal-column-popup.open {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* 14. Reservation & Inquiry modals: compact mobile 2-column layout & reduced height across all pages */
+  .reservation-modal {
+    padding: 1rem !important;
+  }
+
+  .reservation-modal-panel {
+    padding: 1.25rem 1.15rem 1.15rem !important;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+  }
+
+  .reservation-modal-header {
+    margin-bottom: 0.35rem !important;
+  }
+
+  .reserve-eyebrow {
+    margin-bottom: 0.2rem !important;
+  }
+
+  .reserve-modal-title {
+    font-size: 1.45rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .reserve-modal-close {
+    width: 32px !important;
+    height: 32px !important;
+    flex-shrink: 0;
+  }
+
+  .reserve-modal-desc {
+    font-size: 0.8rem !important;
+    line-height: 1.38 !important;
+    margin-bottom: 0.9rem !important;
+  }
+
+  .reservation-form {
+    gap: 0.72rem !important;
+  }
+
+  .reservation-form .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.65rem !important;
+  }
+
+  #reservationForm .form-row:nth-child(2) {
+    grid-template-columns: 1fr !important;
+    gap: 0.72rem !important;
+  }
+
+  .reservation-form .form-group {
+    gap: 0.25rem !important;
+    min-width: 0;
+  }
+
+  .reservation-form .form-group label {
+    font-size: 0.64rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .reservation-form .res-input {
+    padding: 0.56rem 0.7rem !important;
+    font-size: 0.82rem !important;
+    height: 38px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .reservation-form textarea.res-input {
+    height: auto;
+    min-height: 68px;
+  }
+
+  .btn-confirm-reserve {
+    margin-top: 0.3rem !important;
+    padding: 0.8rem 1.25rem !important;
+    font-size: 0.82rem !important;
+  }
+}
+
+/* Global viewport safety for reservation & inquiry modals across all pages */
+.reservation-modal-panel {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
 }
 
 /* Remove letter-spacing from footer copyright bar across all viewports and pages */

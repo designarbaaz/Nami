@@ -946,6 +946,10 @@
       text-transform: uppercase;
     }
 
+    .cal-mobile-agenda {
+      display: none;
+    }
+
     /* Calendar Block-Aligned Expanded Event Card */
     .cal-column-popup {
       position: absolute;
@@ -1813,19 +1817,13 @@
       .previous-events-section { padding: clamp(3.5rem, 6vh, 5rem) 1rem; }
       .prev-nav-arrow { display: none; }
       .private-space-desc { font-size: 1.25rem; line-height: 1.45; }
-      .cal-scroll-hint { display: block; }
-      .cal-grid-table { min-width: 780px; }
-      .cal-cell { min-height: 108px; padding: 0.65rem 0.5rem; }
-      .cal-cell-num { font-size: 1.1rem; }
-      .cal-event-artist { font-size: 0.95rem; }
-      .cal-event-meta { font-size: 0.68rem; }
-      .col-popup-media { height: 130px; }
-      .col-popup-header { padding: 0.65rem 0.85rem; }
-      .col-popup-info { padding: 0.75rem 0.85rem 0.85rem; }
-      .col-popup-title { font-size: 1.15rem; }
-      .col-popup-genre { font-size: 0.72rem; margin-bottom: 0.5rem; }
-      .col-popup-desc { font-size: 0.74rem; line-height: 1.4; margin-bottom: 0.75rem; }
-      .btn-col-popup-book { font-size: 0.78rem; padding: 0.72rem 1.35rem; min-height: 42px; }
+      .col-popup-media { height: 155px; }
+      .col-popup-header { padding: 0.75rem 0.95rem; }
+      .col-popup-info { padding: 0.85rem 0.95rem 0.95rem; }
+      .col-popup-title { font-size: 1.2rem; }
+      .col-popup-genre { font-size: 0.76rem; margin-bottom: 0.55rem; }
+      .col-popup-desc { font-size: 0.78rem; line-height: 1.44; margin-bottom: 0.85rem; }
+      .btn-col-popup-book { font-size: 0.8rem; padding: 0.75rem 1.35rem; min-height: 44px; }
     }
 
     @media (max-width: 650px) {
@@ -1875,7 +1873,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./assets/nami-responsive-scale.css?v=19">
+  <link rel="stylesheet" href="./assets/nami-responsive-scale.css?v=26">
 </head>
 <body class="theme-dark">
 
@@ -2241,6 +2239,8 @@
                 </div>
               </div>
             </div>
+
+            <div class="cal-mobile-agenda" id="calMobileAgenda" aria-label="December 2026 Event Schedule"></div>
           </div>
         </div>
 
@@ -2757,10 +2757,35 @@
     let activePopupEvent = null;
     let activePopupDayKey = null;
 
+    function isMobileCalendarViewport() {
+      return window.matchMedia('(max-width: 767px)').matches;
+    }
+
+    function syncPopupParentForViewport() {
+      const popup = document.getElementById('calColumnPopup');
+      const grid = document.getElementById('calDaysGrid');
+      if (!popup || !grid) return;
+
+      if (isMobileCalendarViewport()) {
+        if (popup.parentElement !== document.body) {
+          document.body.appendChild(popup);
+        }
+        popup.style.left = '';
+        popup.style.top = '';
+        popup.style.width = '';
+        popup.style.height = '';
+      } else if (popup.parentElement !== grid) {
+        grid.appendChild(popup);
+      }
+    }
+
     function positionEventPopup(dayKey, targetCell) {
       const grid = document.getElementById('calDaysGrid');
       const popup = document.getElementById('calColumnPopup');
-      if (!grid || !popup || !targetCell) return;
+      if (!grid || !popup) return;
+
+      syncPopupParentForViewport();
+      if (isMobileCalendarViewport() || !targetCell) return;
 
       const totalCols = 7;
       const totalRows = 5;
@@ -2830,9 +2855,13 @@
       const popup = document.getElementById('calColumnPopup');
       if (!grid || !popup) return;
 
-      grid.querySelectorAll('.cal-cell.is-active-event').forEach(c => c.classList.remove('is-active-event'));
-      const targetCell = (evt && evt.currentTarget?.closest('.cal-cell')) || grid.querySelector(`[data-day="${dayKey}"]`);
+      document.querySelectorAll('.cal-cell.is-active-event, .cal-agenda-item.is-active-event').forEach(el => {
+        el.classList.remove('is-active-event');
+      });
+      const targetCell = grid.querySelector(`.cal-cell[data-day="${dayKey}"]`);
       if (targetCell) targetCell.classList.add('is-active-event');
+      const targetAgendaItem = document.querySelector(`.cal-agenda-item[data-day="${dayKey}"]`);
+      if (targetAgendaItem) targetAgendaItem.classList.add('is-active-event');
 
       const dateEl = document.getElementById('colPopupDate');
       const imgEl = document.getElementById('colPopupImg');
@@ -2859,10 +2888,9 @@
         popup.classList.remove('open');
         popup.setAttribute('aria-hidden', 'true');
       }
-      const grid = document.getElementById('calDaysGrid');
-      if (grid) {
-        grid.querySelectorAll('.cal-cell.is-active-event').forEach(c => c.classList.remove('is-active-event'));
-      }
+      document.querySelectorAll('.cal-cell.is-active-event, .cal-agenda-item.is-active-event').forEach(el => {
+        el.classList.remove('is-active-event');
+      });
       activePopupEvent = null;
       activePopupDayKey = null;
     }
@@ -2878,7 +2906,7 @@
     document.addEventListener('click', function(e) {
       const popup = document.getElementById('calColumnPopup');
       if (!popup || !popup.classList.contains('open')) return;
-      if (popup.contains(e.target) || e.target.closest('.has-event')) return;
+      if (popup.contains(e.target) || e.target.closest('.has-event') || e.target.closest('.cal-agenda-item')) return;
       closeEventPopup();
     });
 
@@ -2898,7 +2926,65 @@
       });
     })();
 
+    (function buildMobileCalendarAgenda() {
+      const agendaContainer = document.getElementById('calMobileAgenda');
+      const eventCells = Array.from(document.querySelectorAll('#calDaysGrid .cal-cell.has-event'));
+      if (!agendaContainer || !eventCells.length) return;
+
+      const variants = ['grad-variant-primary', 'grad-variant-resonance', 'grad-variant-flare'];
+      agendaContainer.textContent = '';
+
+      eventCells.forEach(cell => {
+        const dayKey = cell.getAttribute('data-day');
+        const ev = EVENTS_DATA[dayKey];
+        if (!dayKey || !ev) return;
+
+        const badgeText = cell.querySelector('.cal-badge')?.textContent?.trim() || ev.hzTag;
+        const artistText = cell.querySelector('.cal-event-artist')?.textContent?.trim() || ev.artist;
+        const metaText = cell.querySelector('.cal-event-meta')?.textContent?.trim() || `${ev.timing} · ${ev.genre}`;
+        const variantClass = variants.find(v => cell.classList.contains(v)) || 'grad-variant-primary';
+        const isHeadline = cell.classList.contains('is-headline');
+
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = `cal-agenda-item ${variantClass}${isHeadline ? ' is-headline' : ''}`;
+        item.setAttribute('data-day', dayKey);
+        item.setAttribute('aria-label', `${ev.dateTag}: ${artistText}`);
+        item.addEventListener('click', evt => openEventPopup(dayKey, evt));
+
+        const dot = document.createElement('span');
+        dot.className = 'cal-agenda-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        dot.textContent = dayKey;
+
+        const content = document.createElement('span');
+        content.className = 'cal-agenda-content';
+
+        const eyebrow = document.createElement('span');
+        eyebrow.className = 'cal-agenda-eyebrow';
+        eyebrow.textContent = `${ev.dateTag} · ${badgeText}`;
+
+        const title = document.createElement('span');
+        title.className = 'cal-agenda-title';
+        title.textContent = artistText;
+
+        const meta = document.createElement('span');
+        meta.className = 'cal-agenda-meta';
+        meta.textContent = metaText;
+
+        content.appendChild(eyebrow);
+        content.appendChild(title);
+        content.appendChild(meta);
+        item.appendChild(dot);
+        item.appendChild(content);
+        agendaContainer.appendChild(item);
+      });
+
+      syncPopupParentForViewport();
+    })();
+
     window.addEventListener('resize', () => {
+      syncPopupParentForViewport();
       if (!activePopupDayKey) return;
       const targetCell = document.querySelector(`.cal-cell.has-event[data-day="${activePopupDayKey}"]`);
       if (targetCell) positionEventPopup(activePopupDayKey, targetCell);
