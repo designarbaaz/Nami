@@ -811,25 +811,44 @@
     height: clamp(230px, 64vw, 360px) !important;
   }
 
-  /* 11. Mobile hamburger drawer (#menuDrawer): 20px padding + 2x2 info grid across all pages */
+  /* 11. Mobile hamburger drawer (#menuDrawer): exact 100vh/100dvh, balanced top menu-options spacing & 2x2 info grid */
   #menuDrawer {
-    padding: 20px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+    padding: clamp(16px, 2.5vh, 22px) 20px !important;
+    justify-content: space-between !important;
+    overflow-y: auto;
+  }
+
+  .menu-drawer-top {
+    flex-shrink: 0;
   }
 
   .drawer-middle {
-    padding: 0.75rem 0 !important;
-    gap: 1rem !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    margin: auto 0 !important;
+    padding: clamp(0.5rem, 1.5vh, 1rem) 0 !important;
+    gap: 0 !important;
+  }
+
+  .drawer-nav-links {
+    gap: clamp(0.6rem, 1.6vh, 1rem) !important;
   }
 
   .drawer-nav-item {
-    font-size: clamp(1.75rem, 7vw, 2.2rem) !important;
+    font-size: clamp(1.5rem, 4vh, 2.2rem) !important;
+    line-height: 1.28 !important;
     gap: 1rem !important;
   }
 
   .drawer-bottom-info {
+    flex-shrink: 0;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 1.1rem 1rem !important;
-    padding-top: 1.15rem !important;
+    gap: clamp(0.75rem, 1.8vh, 1.05rem) 1rem !important;
+    padding-top: clamp(0.85rem, 2vh, 1.15rem) !important;
   }
 
   .drawer-info-col {
@@ -838,8 +857,8 @@
 
   .drawer-info-col p,
   .drawer-info-col a {
-    font-size: 0.84rem !important;
-    line-height: 1.4 !important;
+    font-size: clamp(0.78rem, 2.1vw, 0.84rem) !important;
+    line-height: 1.35 !important;
   }
 
   /* 12. Drinks & Food page (drinks-food.html): disable sticky tabs, bg, HR line & blur on mobile */
@@ -1199,6 +1218,23 @@
     margin-top: 0.3rem !important;
     padding: 0.8rem 1.25rem !important;
     font-size: 0.82rem !important;
+  }
+
+  /* 15. Concept page (#brand-font): full-width portrait SVGs on mobile without scrollbars */
+  .font-specimen-scroll {
+    overflow-x: visible !important;
+  }
+
+  .font-specimen-card {
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .font-specimen-img {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
   }
 }
 

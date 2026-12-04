@@ -1824,7 +1824,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./assets/nami-responsive-scale.css?v=30">
+  <link rel="stylesheet" href="./assets/nami-responsive-scale.css?v=33">
 </head>
 <body>
 
@@ -2134,10 +2134,16 @@
         <div class="font-specimen-card reveal-on-scroll">
           <div class="font-specimen-scroll" id="fontSpecimenScroll">
             <div class="font-specimen-pane active" id="panelSpecimenSmall" role="tabpanel" aria-labelledby="btnSpecimenSmall">
-              <img src="./assets/Small-letters.svg" alt="Nami Custom Typeface — Lowercase Character Set" class="font-specimen-img" loading="lazy">
+              <picture>
+                <source media="(max-width: 767px)" srcset="./assets/M-Small-letters.svg">
+                <img src="./assets/Small-letters.svg" alt="Nami Custom Typeface — Lowercase Character Set" class="font-specimen-img" loading="lazy">
+              </picture>
             </div>
             <div class="font-specimen-pane" id="panelSpecimenBig" role="tabpanel" aria-labelledby="btnSpecimenBig">
-              <img src="./assets/Big-letters.svg" alt="Nami Custom Typeface — Uppercase Character Set" class="font-specimen-img" loading="lazy">
+              <picture>
+                <source media="(max-width: 767px)" srcset="./assets/M-Big-letters.svg">
+                <img src="./assets/Big-letters.svg" alt="Nami Custom Typeface — Uppercase Character Set" class="font-specimen-img" loading="lazy">
+              </picture>
             </div>
           </div>
         </div>
